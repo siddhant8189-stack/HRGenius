@@ -1,0 +1,591 @@
+<div class="apply-leave-page">
+
+    <!-- =====================================================
+       Page Header
+  ====================================================== -->
+    <div class="page-header">
+
+        <div class="page-title-section">
+
+            <div class="page-title-icon">
+                <svg viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="17" rx="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="9" x2="21" y2="9"></line>
+          <path d="M8 13h2"></path>
+          <path d="M14 13h2"></path>
+          <path d="M8 17h2"></path>
+          <path d="M14 17h2"></path>
+        </svg>
+            </div>
+
+            <div class="page-title-content">
+
+                <div class="breadcrumb">
+                    <span>HR Genius</span>
+                    <span>›</span>
+                    <span>Leave Management</span>
+                    <span>›</span>
+                    <span>
+            {{ isEditMode ? 'Edit Leave Request' : 'Apply Leave' }}
+          </span>
+                </div>
+
+                <h1>
+                    {{ isEditMode ? 'Edit Leave Request' : 'Apply Leave' }}
+                </h1>
+
+                <p>
+                    {{ isEditMode ? 'Update employee leave request' : 'Submit a new employee leave request' }}
+                </p>
+
+            </div>
+
+        </div>
+
+        <button type="button" class="back-btn" (click)="cancel()" [disabled]="isLoading">
+      <svg viewBox="0 0 24 24">
+        <path d="M19 12H5"></path>
+        <path d="M12 19l-7-7 7-7"></path>
+      </svg>
+
+      <span>Back to Leave Management</span>
+    </button>
+
+    </div>
+
+
+    <!-- =====================================================
+       Error Message
+  ====================================================== -->
+    @if (errorMessage) {
+
+    <div class="error-message">
+
+        <div class="error-icon">
+            <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9"></circle>
+          <line x1="12" y1="8" x2="12" y2="13"></line>
+          <circle cx="12" cy="16.5" r="0.7"></circle>
+        </svg>
+        </div>
+
+        <div class="error-content">
+            <strong>Unable to save leave request</strong>
+            <span>{{ errorMessage }}</span>
+        </div>
+
+    </div>
+
+    }
+
+
+    <!-- =====================================================
+       Loading State
+  ====================================================== -->
+    @if (isLoading && isEditMode && !leave.startDate) {
+
+    <div class="loading-card">
+
+        <div class="spinner"></div>
+
+        <h3>Loading leave request</h3>
+
+        <p>
+            Please wait while we load the leave information.
+        </p>
+
+    </div>
+
+    }
+
+
+    <!-- =====================================================
+       Form
+  ====================================================== -->
+    @if (!isLoading || leave.startDate) {
+
+    <div class="form-card">
+
+        <!-- Form Header -->
+        <div class="form-card-header">
+
+            <div class="form-card-heading">
+
+                <div class="form-card-icon">
+                    <svg viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="17" rx="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="9" x2="21" y2="9"></line>
+              <path d="M8 13h2"></path>
+              <path d="M14 13h2"></path>
+              <path d="M8 17h2"></path>
+              <path d="M14 17h2"></path>
+            </svg>
+                </div>
+
+                <div>
+                    <div class="section-label">Leave Management</div>
+
+                    <h2>Leave Information</h2>
+
+                    <p>
+                        Enter the employee leave details below.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="form-status">
+                <span class="status-dot"></span> {{ isEditMode ? 'Editing Request' : 'New Request' }}
+            </div>
+
+        </div>
+
+
+        <form (ngSubmit)="saveLeave()" #leaveForm="ngForm">
+
+            <!-- =================================================
+             Section 01
+        ================================================== -->
+            <div class="form-section">
+
+                <div class="section-heading">
+
+                    <div class="section-number">01</div>
+
+                    <div>
+                        <div class="section-label">
+                            Employee Details
+                        </div>
+
+                        <h3>
+                            Who is requesting leave?
+                        </h3>
+
+                        <p>
+                            Select the employee and type of leave.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="form-grid">
+
+                    <!-- Employee -->
+                    <div class="form-group">
+
+                        <label for="employee">
+                Employee
+                <span class="required">*</span>
+              </label>
+
+                        <div class="input-wrapper">
+
+                            <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="8" r="3.5"></circle>
+                  <path d="M5 20c.8-3.4 3.1-5 7-5s6.2 1.6 7 5"></path>
+                </svg>
+
+                            <select id="employee" [(ngModel)]="selectedEmployee" name="employee" required [disabled]="isLoading">
+
+                  <option value="">
+                    Select Employee
+                  </option>
+
+                  <option value="EMP001 - Aditya Sharma">
+                    EMP001 - Aditya Sharma
+                  </option>
+
+                  <option value="EMP002 - Rahul Kumar">
+                    EMP002 - Rahul Kumar
+                  </option>
+
+                  <option value="EMP003 - Priya Singh">
+                    EMP003 - Priya Singh
+                  </option>
+
+                  <option value="EMP004 - Ananya Mehta">
+                    EMP004 - Ananya Mehta
+                  </option>
+
+                </select>
+
+                        </div>
+
+                        <span class="field-hint">
+                Select the employee applying for leave.
+              </span>
+
+                    </div>
+
+
+                    <!-- Leave Type -->
+                    <div class="form-group">
+
+                        <label for="leaveType">
+                Leave Type
+                <span class="required">*</span>
+              </label>
+
+                        <div class="input-wrapper">
+
+                            <svg viewBox="0 0 24 24">
+                  <path d="M4 5h16"></path>
+                  <path d="M7 5v4"></path>
+                  <path d="M17 5v4"></path>
+                  <path d="M6 9h12"></path>
+                  <rect x="5" y="9" width="14" height="11" rx="2"></rect>
+                  <path d="M9 13h6"></path>
+                  <path d="M9 16h4"></path>
+                </svg>
+
+                            <select id="leaveType" [(ngModel)]="leave.leaveType" name="leaveType" required [disabled]="isLoading">
+
+                  <option value="">
+                    Select Leave Type
+                  </option>
+
+                  <option value="Casual Leave">
+                    Casual Leave
+                  </option>
+
+                  <option value="Sick Leave">
+                    Sick Leave
+                  </option>
+
+                  <option value="Annual Leave">
+                    Annual Leave
+                  </option>
+
+                  <option value="Earned Leave">
+                    Earned Leave
+                  </option>
+
+                  <option value="Emergency Leave">
+                    Emergency Leave
+                  </option>
+
+                  <option value="Other">
+                    Other
+                  </option>
+
+                </select>
+
+                        </div>
+
+                        <span class="field-hint">
+                Choose the applicable leave category.
+              </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+             Section 02
+        ================================================== -->
+            <div class="form-section">
+
+                <div class="section-heading">
+
+                    <div class="section-number">02</div>
+
+                    <div>
+                        <div class="section-label">
+                            Leave Period
+                        </div>
+
+                        <h3>
+                            When is the employee away?
+                        </h3>
+
+                        <p>
+                            Select the start and end dates for the leave.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="form-grid">
+
+                    <!-- Start Date -->
+                    <div class="form-group">
+
+                        <label for="startDate">
+                Start Date
+                <span class="required">*</span>
+              </label>
+
+                        <div class="input-wrapper">
+
+                            <svg viewBox="0 0 24 24">
+                  <rect x="3" y="4" width="18" height="17" rx="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="9" x2="21" y2="9"></line>
+                </svg>
+
+                            <input id="startDate" type="date" [(ngModel)]="leave.startDate" name="startDate" required [disabled]="isLoading" (change)="calculateDays()" />
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- End Date -->
+                    <div class="form-group">
+
+                        <label for="endDate">
+                End Date
+                <span class="required">*</span>
+              </label>
+
+                        <div class="input-wrapper">
+
+                            <svg viewBox="0 0 24 24">
+                  <rect x="3" y="4" width="18" height="17" rx="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="9" x2="21" y2="9"></line>
+                </svg>
+
+                            <input id="endDate" type="date" [(ngModel)]="leave.endDate" name="endDate" required [disabled]="isLoading" (change)="calculateDays()" />
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Number of Days -->
+                    <div class="form-group">
+
+                        <label for="numberOfDays">
+                Number of Days
+              </label>
+
+                        <div class="days-field">
+
+                            <div class="days-input-wrapper">
+
+                                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 7v5l3 2"></path>
+                  </svg>
+
+                                <input id="numberOfDays" type="number" [(ngModel)]="leave.numberOfDays" name="numberOfDays" readonly />
+
+                            </div>
+
+                            <span class="days-label">
+                  {{
+                    leave.numberOfDays === 1
+                      ? 'day'
+                      : 'days'
+                  }}
+                </span>
+
+                        </div>
+
+                        <span class="field-hint">
+                Calculated automatically from the selected dates.
+              </span>
+
+                    </div>
+
+
+                    <!-- Applied Date -->
+                    <div class="form-group">
+
+                        <label for="appliedDate">
+                Applied Date
+              </label>
+
+                        <div class="input-wrapper">
+
+                            <svg viewBox="0 0 24 24">
+                  <rect x="3" y="4" width="18" height="17" rx="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="9" x2="21" y2="9"></line>
+                </svg>
+
+                            <input id="appliedDate" type="date" [(ngModel)]="leave.appliedDate" name="appliedDate" [disabled]="isLoading" />
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+             Section 03
+        ================================================== -->
+            <div class="form-section">
+
+                <div class="section-heading">
+
+                    <div class="section-number">03</div>
+
+                    <div>
+                        <div class="section-label">
+                            Request Details
+                        </div>
+
+                        <h3>
+                            Additional information
+                        </h3>
+
+                        <p>
+                            Provide the reason and current request status.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="form-grid">
+
+                    <!-- Status -->
+                    <div class="form-group">
+
+                        <label for="status">
+                Status
+              </label>
+
+                        <div class="input-wrapper">
+
+                            <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M8.5 12l2.2 2.2 4.8-5"></path>
+                </svg>
+
+                            <select id="status" [(ngModel)]="leave.status" name="status" [disabled]="isLoading">
+
+                  <option value="Pending">
+                    Pending
+                  </option>
+
+                  <option value="Approved">
+                    Approved
+                  </option>
+
+                  <option value="Rejected">
+                    Rejected
+                  </option>
+
+                </select>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Reason -->
+                <div class="form-group full-width">
+
+                    <label for="reason">
+              Reason
+              <span class="required">*</span>
+            </label>
+
+                    <div class="textarea-wrapper">
+
+                        <svg viewBox="0 0 24 24">
+                <path d="M5 4h14v16H5z"></path>
+                <path d="M8 8h8"></path>
+                <path d="M8 12h8"></path>
+                <path d="M8 16h5"></path>
+              </svg>
+
+                        <textarea id="reason" rows="4" placeholder="Enter reason for leave..." [(ngModel)]="leave.reason" name="reason" required [disabled]="isLoading"></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Remarks -->
+                <div class="form-group full-width">
+
+                    <label for="remarks">
+              Remarks
+            </label>
+
+                    <div class="textarea-wrapper">
+
+                        <svg viewBox="0 0 24 24">
+                <path d="M5 4h14v16H5z"></path>
+                <path d="M8 8h8"></path>
+                <path d="M8 12h8"></path>
+                <path d="M8 16h5"></path>
+              </svg>
+
+                        <textarea id="remarks" rows="4" placeholder="Enter additional remarks if required..." [(ngModel)]="leave.remarks" name="remarks" [disabled]="isLoading"></textarea>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+             Form Actions
+        ================================================== -->
+            <div class="form-actions">
+
+                <button type="button" class="cancel-btn" (click)="cancel()" [disabled]="isLoading">
+            Cancel
+          </button>
+
+
+                <button type="submit" class="save-btn" [disabled]="isLoading">
+
+            @if (isLoading) {
+
+              <span class="button-spinner"></span>
+
+              {{
+                isEditMode
+                  ? 'Updating...'
+                  : 'Submitting...'
+              }}
+
+            } @else {
+
+              <svg viewBox="0 0 24 24">
+                <path d="M5 12l4 4L19 6"></path>
+              </svg>
+
+              {{
+                isEditMode
+                  ? 'Update Leave'
+                  : 'Submit Leave'
+              }}
+
+            }
+
+          </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    }
+
+</div>

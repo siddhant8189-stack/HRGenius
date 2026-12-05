@@ -1,0 +1,966 @@
+<div class="job-details-page">
+
+    <!-- =========================================================
+         PAGE HEADER
+         ========================================================= -->
+
+    <div class="page-header">
+
+        <div class="page-title-section">
+
+            <div class="page-title-icon">
+
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect
+                        x="3"
+                        y="6"
+                        width="18"
+                        height="14"
+                        rx="2"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                    />
+
+                    <path
+                        d="M8 6V4.5C8 3.67 8.67 3 9.5 3H14.5C15.33 3 16 3.67 16 4.5V6"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                    />
+
+                    <path
+                        d="M3 11H21"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                    />
+                </svg>
+
+            </div>
+
+            <div class="page-title-content">
+
+                <div class="breadcrumb">
+
+                    <span>HR Genius</span>
+                    <span>›</span>
+                    <span>Recruitment</span>
+                    <span>›</span>
+                    <span>Job Details</span>
+
+                </div>
+
+                <h1>
+                    Job Details
+                </h1>
+
+                <p>
+                    View complete information about this job opening
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Header Actions -->
+
+        <div class="header-actions" *ngIf="!isLoading && job">
+
+            <button type="button" class="edit-btn" (click)="editJob()">
+
+                <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                >
+                    <path
+                        d="M12 20H21"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                    />
+
+                    <path
+                        d="M16.5 3.5C17.33 2.67 18.67 2.67 19.5 3.5C20.33 4.33 20.33 5.67 19.5 6.5L8 18L3 19L4 14L16.5 3.5Z"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linejoin="round"
+                    />
+                </svg>
+
+                <span>
+                    Edit Job
+                </span>
+
+            </button>
+
+
+            <button type="button" class="delete-btn" (click)="deleteJob()">
+
+                <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                >
+                    <path
+                        d="M4 7H20"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                    />
+
+                    <path
+                        d="M9 7V4H15V7"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linejoin="round"
+                    />
+
+                    <path
+                        d="M18 7L17.3 19C17.25 20.1 16.34 21 15.24 21H8.76C7.66 21 6.75 20.1 6.7 19L6 7"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linejoin="round"
+                    />
+
+                    <path
+                        d="M10 11V17"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                    />
+
+                    <path
+                        d="M14 11V17"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                    />
+                </svg>
+
+                <span>
+                    Delete Job
+                </span>
+
+            </button>
+
+
+            <button type="button" class="back-btn" (click)="backToRecruitment()">
+
+                <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                >
+                    <path
+                        d="M19 12H5"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                    />
+
+                    <path
+                        d="M11 18L5 12L11 6"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                </svg>
+
+                <span>
+                    Back to Recruitment
+                </span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         LOADING STATE
+         ========================================================= -->
+
+    <div *ngIf="isLoading" class="state-card loading-state">
+
+        <div class="loading-spinner"></div>
+
+        <h3>
+            Loading job details...
+        </h3>
+
+        <p>
+            Please wait while we load the job information.
+        </p>
+
+    </div>
+
+
+    <!-- =========================================================
+         ERROR STATE
+         ========================================================= -->
+
+    <div *ngIf="!isLoading && errorMessage" class="state-card error-state">
+
+        <div class="state-icon">
+
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle
+                    cx="12"
+                    cy="12"
+                    r="9"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                />
+
+                <path
+                    d="M12 7V13"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                />
+
+                <circle
+                    cx="12"
+                    cy="16.5"
+                    r="1"
+                    fill="currentColor"
+                />
+            </svg>
+
+        </div>
+
+        <h3>
+            Unable to load job details
+        </h3>
+
+        <p>
+            {{ errorMessage }}
+        </p>
+
+        <button type="button" class="state-back-btn" (click)="backToRecruitment()">
+
+            <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+                <path
+                    d="M19 12H5"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                />
+
+                <path
+                    d="M11 18L5 12L11 6"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                />
+            </svg>
+
+            <span>
+                Back to Recruitment
+            </span>
+
+        </button>
+
+    </div>
+
+
+    <!-- =========================================================
+         JOB DETAILS
+         ========================================================= -->
+
+    <div *ngIf="!isLoading && !errorMessage && job" class="job-card">
+
+        <!-- =====================================================
+             JOB PROFILE HEADER
+             ===================================================== -->
+
+        <div class="job-profile">
+
+            <div class="job-icon">
+
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect
+                        x="3"
+                        y="6"
+                        width="18"
+                        height="14"
+                        rx="2"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                    />
+
+                    <path
+                        d="M8 6V4.5C8 3.67 8.67 3 9.5 3H14.5C15.33 3 16 3.67 16 4.5V6"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                    />
+
+                    <path
+                        d="M3 11H21"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                    />
+
+                    <path
+                        d="M12 11V14"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                    />
+                </svg>
+
+            </div>
+
+
+            <div class="job-profile-info">
+
+                <div class="job-title-row">
+
+                    <h2>
+                        {{ job.jobTitle }}
+                    </h2>
+
+                    <span class="status" [ngClass]="getStatusClass(job.status)">
+
+                        <span class="status-dot"></span> {{ job.status }}
+
+                    </span>
+
+                </div>
+
+                <p class="job-subtitle">
+
+                    <span class="job-id">
+                        {{ job.id }}
+                    </span>
+
+                    <span class="separator">
+                        •
+                    </span>
+
+                    <span>
+                        {{ job.department }} Department
+                    </span>
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             JOB INFORMATION
+             ===================================================== -->
+
+        <div class="section">
+
+            <div class="section-header">
+
+                <div class="section-heading-icon">
+
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle
+                            cx="12"
+                            cy="12"
+                            r="9"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                        />
+
+                        <path
+                            d="M12 10V16"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                        />
+
+                        <circle
+                            cx="12"
+                            cy="7"
+                            r="1"
+                            fill="currentColor"
+                        />
+                    </svg>
+
+                </div>
+
+                <div>
+
+                    <h3>
+                        Job Information
+                    </h3>
+
+                    <p>
+                        Key information about this position
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="details-grid">
+
+                <!-- Job ID -->
+
+                <div class="detail-item">
+
+                    <label>
+                        Job ID
+                    </label>
+
+                    <p class="highlight-value">
+                        {{ job.id || '—' }}
+                    </p>
+
+                </div>
+
+
+                <!-- Department -->
+
+                <div class="detail-item">
+
+                    <label>
+                        Department
+                    </label>
+
+                    <p>
+                        {{ job.department || '—' }}
+                    </p>
+
+                </div>
+
+
+                <!-- Employment Type -->
+
+                <div class="detail-item">
+
+                    <label>
+                        Employment Type
+                    </label>
+
+                    <p>
+                        {{ job.employmentType || '—' }}
+                    </p>
+
+                </div>
+
+
+                <!-- Experience -->
+
+                <div class="detail-item">
+
+                    <label>
+                        Experience Required
+                    </label>
+
+                    <p>
+                        {{ job.experience || '—' }}
+                    </p>
+
+                </div>
+
+
+                <!-- Location -->
+
+                <div class="detail-item">
+
+                    <label>
+                        Location
+                    </label>
+
+                    <p class="detail-with-icon">
+
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M20 10C20 15 12 21 12 21C12 21 4 15 4 10C4 5.58 7.58 2 12 2C16.42 2 20 5.58 20 10Z"
+                                stroke="currentColor"
+                                stroke-width="1.7"
+                            />
+
+                            <circle
+                                cx="12"
+                                cy="10"
+                                r="2.5"
+                                stroke="currentColor"
+                                stroke-width="1.7"
+                            />
+                        </svg> {{ job.location || '—' }}
+
+                    </p>
+
+                </div>
+
+
+                <!-- Salary -->
+
+                <div class="detail-item">
+
+                    <label>
+                        Salary
+                    </label>
+
+                    <p>
+                        {{ job.salary || '—' }}
+                    </p>
+
+                </div>
+
+
+                <!-- Vacancies -->
+
+                <div class="detail-item">
+
+                    <label>
+                        Number of Vacancies
+                    </label>
+
+                    <p>
+                        {{ job.vacancies }}
+                    </p>
+
+                </div>
+
+
+                <!-- Deadline -->
+
+                <div class="detail-item">
+
+                    <label>
+                        Application Deadline
+                    </label>
+
+                    <p>
+                        {{ job.applicationDeadline || '—' }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             JOB DESCRIPTION
+             ===================================================== -->
+
+        <div class="section">
+
+            <div class="section-header">
+
+                <div class="section-heading-icon">
+
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M6 4H18C19.1 4 20 4.9 20 6V18C20 19.1 19.1 20 18 20H6C4.9 20 4 19.1 4 18V6C4 4.9 4.9 4 6 4Z"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                        />
+
+                        <path
+                            d="M8 9H16"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                        />
+
+                        <path
+                            d="M8 13H16"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                        />
+
+                        <path
+                            d="M8 17H13"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                        />
+                    </svg>
+
+                </div>
+
+                <div>
+
+                    <h3>
+                        Job Description
+                    </h3>
+
+                    <p>
+                        Description and responsibilities for this position
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="description-box">
+
+                <p class="description">
+                    {{ job.description || 'No description provided.' }}
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             REQUIRED SKILLS
+             ===================================================== -->
+
+        <div class="section">
+
+            <div class="section-header">
+
+                <div class="section-heading-icon">
+
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M12 3L14.8 8.7L21 9.6L16.5 14L17.6 20.2L12 17.3L6.4 20.2L7.5 14L3 9.6L9.2 8.7L12 3Z"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linejoin="round"
+                        />
+                    </svg>
+
+                </div>
+
+                <div>
+
+                    <h3>
+                        Required Skills
+                    </h3>
+
+                    <p>
+                        Skills and qualifications required for this position
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="skills" *ngIf="getRequiredSkills().length > 0">
+
+                <span *ngFor="let skill of getRequiredSkills()" class="skill-tag">
+
+                    <span class="skill-dot"></span> {{ skill }}
+
+                </span>
+
+            </div>
+
+
+            <div *ngIf="getRequiredSkills().length === 0" class="empty-skills">
+
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle
+                        cx="12"
+                        cy="12"
+                        r="9"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                    />
+
+                    <path
+                        d="M8 12H16"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                    />
+                </svg>
+
+                <span>
+                    No specific skills listed.
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             RECRUITMENT INFORMATION
+             ===================================================== -->
+
+        <div class="section recruitment-section">
+
+            <div class="section-header">
+
+                <div class="section-heading-icon">
+
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M16 21V19C16 16.79 14.21 15 12 15H6C3.79 15 2 16.79 2 19V21"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                        />
+
+                        <circle
+                            cx="9"
+                            cy="7"
+                            r="4"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                        />
+
+                        <path
+                            d="M22 21V19C22 17.17 20.77 15.63 19 15.17"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                        />
+
+                        <path
+                            d="M16 3.13C17.77 3.59 19 5.17 19 7C19 8.83 17.77 10.41 16 10.87"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                        />
+                    </svg>
+
+                </div>
+
+                <div>
+
+                    <h3>
+                        Recruitment Information
+                    </h3>
+
+                    <p>
+                        Candidate activity for this job opening
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="recruitment-info">
+
+                <!-- Applicants -->
+
+                <div class="recruitment-stat">
+
+                    <div class="recruitment-icon applicants-icon">
+
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M16 21V19C16 16.79 14.21 15 12 15H6C3.79 15 2 16.79 2 19V21"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                            />
+
+                            <circle
+                                cx="9"
+                                cy="7"
+                                r="4"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                            />
+
+                            <path
+                                d="M22 21V19C22 17.17 20.77 15.63 19 15.17"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                            />
+
+                            <path
+                                d="M16 3.13C17.77 3.59 19 5.17 19 7C19 8.83 17.77 10.41 16 10.87"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                            />
+                        </svg>
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            0
+                        </strong>
+
+                        <span>
+                            Total Applicants
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Shortlisted -->
+
+                <div class="recruitment-stat">
+
+                    <div class="recruitment-icon shortlisted-icon">
+
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M5 12.5L9.5 17L19 7"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            />
+                        </svg>
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            0
+                        </strong>
+
+                        <span>
+                            Shortlisted
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Interviews -->
+
+                <div class="recruitment-stat">
+
+                    <div class="recruitment-icon interviews-icon">
+
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect
+                                x="3"
+                                y="5"
+                                width="18"
+                                height="16"
+                                rx="2"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                            />
+
+                            <path
+                                d="M16 3V7"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                            />
+
+                            <path
+                                d="M8 3V7"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                            />
+
+                            <path
+                                d="M3 10H21"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                            />
+
+                            <path
+                                d="M8 14H12"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                            />
+                        </svg>
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            0
+                        </strong>
+
+                        <span>
+                            Interviews
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Hired -->
+
+                <div class="recruitment-stat">
+
+                    <div class="recruitment-icon hired-icon">
+
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M5 12.5L9.5 17L19 7"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            />
+                        </svg>
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            0
+                        </strong>
+
+                        <span>
+                            Hired
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             FOOTER
+             ===================================================== -->
+
+        <div class="job-card-footer">
+
+            <span>
+                HR Genius Recruitment
+            </span>
+
+            <span>
+                Job information
+            </span>
+
+        </div>
+
+    </div>
+
+</div>

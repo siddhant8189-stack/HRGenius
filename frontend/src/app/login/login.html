@@ -1,0 +1,155 @@
+<div class="login-container">
+
+    <div class="login-card">
+
+        <!-- BRAND -->
+        <div class="brand-section">
+
+            <div class="brand-icon">
+                HR
+            </div>
+
+            <div class="brand-name">
+                HR<span>Genius</span>
+            </div>
+
+        </div>
+
+
+        <!-- HEADER -->
+        <div class="login-header">
+
+            <h1>
+                Welcome back
+            </h1>
+
+            <p>
+                Sign in to your HR Genius account
+            </p>
+
+        </div>
+
+
+        <!-- ERROR MESSAGE -->
+        <div *ngIf="errorMessage" class="login-error">
+
+            <div class="error-icon">
+                !
+            </div>
+
+            <div>
+                <strong>Login unsuccessful</strong>
+
+                <p>
+                    {{ errorMessage }}
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- LOGIN FORM -->
+        <form (ngSubmit)="login()" #loginForm="ngForm" class="login-form">
+
+            <!-- EMAIL -->
+            <div class="form-group">
+
+                <label for="email">
+          Email address
+        </label>
+
+                <div class="input-wrapper">
+
+                    <span class="input-icon">
+            ✉
+          </span>
+
+                    <input id="email" name="email" type="email" placeholder="Enter your email" [(ngModel)]="email" (input)="clearError()" required autocomplete="email" />
+
+                </div>
+
+            </div>
+
+
+            <!-- PASSWORD -->
+            <div class="form-group">
+
+                <label for="password">
+          Password
+        </label>
+
+                <div class="input-wrapper">
+
+                    <span class="input-icon">
+            🔒
+          </span>
+
+                    <input id="password" name="password" type="password" placeholder="Enter your password" [(ngModel)]="password" (input)="clearError()" required autocomplete="current-password" />
+
+                </div>
+
+            </div>
+
+
+            <!-- LOGIN BUTTON -->
+            <button type="submit" class="login-button" [disabled]="isLoading">
+
+        <span
+          *ngIf="isLoading"
+          class="button-spinner"
+        ></span>
+
+        <span>
+          {{
+            isLoading
+              ? 'Signing in...'
+              : 'Sign in'
+          }}
+        </span>
+
+        <span
+          *ngIf="!isLoading"
+          class="button-arrow"
+        >
+          →
+        </span>
+
+      </button>
+
+        </form>
+
+
+        <!-- SECURITY NOTE -->
+        <div class="security-note">
+
+            <span class="security-icon">
+        🔐
+      </span>
+
+            <span>
+        Your account information is securely protected.
+      </span>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <div class="login-footer">
+
+            <span>
+        HR Genius
+      </span>
+
+            <span class="footer-separator">
+        •
+      </span>
+
+            <span>
+        Human Resource Management System
+      </span>
+
+        </div>
+
+    </div>
+
+</div>

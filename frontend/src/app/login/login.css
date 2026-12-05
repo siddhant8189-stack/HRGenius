@@ -1,0 +1,353 @@
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    background: radial-gradient( circle at top left, #dbeafe 0, transparent 32%), radial-gradient( circle at bottom right, #e0e7ff 0, transparent 30%), #f4f6fa;
+    box-sizing: border-box;
+}
+
+
+/* LOGIN CARD */
+
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 38px 40px 28px;
+    background: #ffffff;
+    border: 1px solid #e6eaf0;
+    border-radius: 16px;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(15, 23, 42, 0.04);
+    box-sizing: border-box;
+}
+
+
+/* BRAND */
+
+.brand-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.brand-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    background: #2563eb;
+    color: #ffffff;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    box-shadow: 0 6px 14px rgba(37, 99, 235, 0.22);
+}
+
+.brand-name {
+    color: #172033;
+    font-size: 24px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+}
+
+.brand-name span {
+    color: #2563eb;
+}
+
+
+/* HEADER */
+
+.login-header {
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.login-header h1 {
+    margin: 0;
+    color: #172033;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+}
+
+.login-header p {
+    margin: 8px 0 0;
+    color: #718096;
+    font-size: 13px;
+}
+
+
+/* ERROR */
+
+.login-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 12px 14px;
+    background: #fff7f7;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+}
+
+.error-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    min-width: 25px;
+    background: #fee2e2;
+    color: #dc2626;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.login-error strong {
+    display: block;
+    margin-bottom: 2px;
+    color: #991b1b;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.login-error p {
+    margin: 0;
+    color: #b91c1c;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* FORM */
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group {
+    margin-bottom: 19px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* INPUT */
+
+.input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.input-icon {
+    position: absolute;
+    top: 50%;
+    left: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    color: #94a3b8;
+    font-size: 13px;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.input-wrapper input {
+    width: 100%;
+    height: 45px;
+    padding: 0 13px 0 40px;
+    background: #ffffff;
+    color: #1e293b;
+    border: 1px solid #d9dee7;
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+
+.input-wrapper input::placeholder {
+    color: #94a3b8;
+}
+
+.input-wrapper input:hover {
+    border-color: #b8c2d1;
+}
+
+.input-wrapper input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.input-wrapper input:focus+.input-icon {
+    color: #2563eb;
+}
+
+
+/* LOGIN BUTTON */
+
+.login-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 45px;
+    margin-top: 4px;
+    padding: 0 18px;
+    background: #2563eb;
+    color: #ffffff;
+    border: 1px solid #2563eb;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 5px 12px rgba(37, 99, 235, 0.18);
+    transition: all 0.2s ease;
+}
+
+.login-button:hover:not(:disabled) {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    transform: translateY(-1px);
+    box-shadow: 0 7px 16px rgba(37, 99, 235, 0.24);
+}
+
+.login-button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.login-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+
+/* BUTTON ARROW */
+
+.button-arrow {
+    font-size: 17px;
+    line-height: 1;
+    transition: transform 0.2s ease;
+}
+
+.login-button:hover:not(:disabled) .button-arrow {
+    transform: translateX(3px);
+}
+
+
+/* BUTTON SPINNER */
+
+.button-spinner {
+    width: 15px;
+    height: 15px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: loginSpinner 0.7s linear infinite;
+}
+
+@keyframes loginSpinner {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* SECURITY NOTE */
+
+.security-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 22px;
+    padding: 10px 12px;
+    background: #f8fafc;
+    border: 1px solid #edf0f4;
+    border-radius: 7px;
+    color: #8a94a6;
+    font-size: 10px;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.security-icon {
+    font-size: 12px;
+}
+
+
+/* FOOTER */
+
+.login-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 22px;
+    color: #94a3b8;
+    font-size: 10px;
+    text-align: center;
+}
+
+.footer-separator {
+    color: #cbd5e1;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .login-container {
+        padding: 20px;
+    }
+    .login-card {
+        padding: 30px 24px 24px;
+        border-radius: 14px;
+    }
+    .brand-section {
+        margin-bottom: 25px;
+    }
+    .login-header h1 {
+        font-size: 25px;
+    }
+}
+
+@media (max-width: 420px) {
+    .login-container {
+        padding: 14px;
+    }
+    .login-card {
+        padding: 26px 18px 20px;
+    }
+    .brand-name {
+        font-size: 22px;
+    }
+    .login-header h1 {
+        font-size: 23px;
+    }
+    .login-footer {
+        flex-direction: column;
+        gap: 3px;
+    }
+    .footer-separator {
+        display: none;
+    }
+}

@@ -1,0 +1,270 @@
+<div class="performance-page">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+
+        <div class="page-header-content">
+
+            <div class="breadcrumb">
+                <span>Performance</span>
+                <span>›</span>
+                <span>Performance Management</span>
+            </div>
+
+            <h1>Performance Management</h1>
+
+            <p>Track and manage employee performance reviews</p>
+
+        </div>
+
+        <a routerLink="/add-performance-review" class="add-btn">
+            <span class="add-icon">+</span>
+            <span>Add Review</span>
+        </a>
+
+    </div>
+
+    <!-- STATISTICS -->
+    <div class="stats-grid">
+
+        <!-- Total Reviews -->
+        <div class="stat-card">
+            <div class="stat-icon">👥</div>
+
+            <div class="stat-content">
+                <h3>{{ getTotalCount() }}</h3>
+                <p>Total Reviews</p>
+            </div>
+        </div>
+
+        <!-- Completed -->
+        <div class="stat-card">
+            <div class="stat-icon">✓</div>
+
+            <div class="stat-content">
+                <h3>{{ getCompletedCount() }}</h3>
+                <p>Reviews Completed</p>
+            </div>
+        </div>
+
+        <!-- Pending -->
+        <div class="stat-card">
+            <div class="stat-icon">⏳</div>
+
+            <div class="stat-content">
+                <h3>{{ getPendingCount() }}</h3>
+                <p>Pending Reviews</p>
+            </div>
+        </div>
+
+        <!-- Average Rating -->
+        <div class="stat-card">
+            <div class="stat-icon">⭐</div>
+
+            <div class="stat-content">
+                <h3>{{ getAverageRating() }}</h3>
+                <p>Average Rating</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PERFORMANCE CARD -->
+    <div class="performance-card">
+
+        <!-- CARD HEADER -->
+        <div class="card-header">
+            <div>
+                <h2>Performance Reviews</h2>
+                <p>Employee performance review records</p>
+            </div>
+        </div>
+
+        <!-- ERROR STATE -->
+        <div *ngIf="!isLoading && errorMessage" class="state-message error-state">
+            <div class="state-icon">!</div>
+
+            <h3>Unable to load performance reviews</h3>
+
+            <p>{{ errorMessage }}</p>
+
+            <button type="button" class="retry-btn" (click)="retryLoading()">
+        Try Again
+      </button>
+        </div>
+
+        <!-- STATUS FILTER -->
+        <div class="status-filter" *ngIf="!errorMessage">
+
+            <button type="button" [class.active]="selectedStatus === 'All'" (click)="filterPerformance('All')">
+        All
+      </button>
+
+            <button type="button" [class.active]="selectedStatus === 'Completed'" (click)="filterPerformance('Completed')">
+        Completed
+      </button>
+
+            <button type="button" [class.active]="selectedStatus === 'Pending'" (click)="filterPerformance('Pending')">
+        Pending
+      </button>
+
+        </div>
+
+        <!-- LOADING STATE -->
+        <div *ngIf="isLoading" class="state-message">
+
+            <div class="loading-spinner"></div>
+
+            <h3>Loading performance reviews...</h3>
+
+            <p>Please wait while we load the performance records.</p>
+
+        </div>
+
+        <!-- TABLE -->
+        <div class="table-container" *ngIf="!isLoading && !errorMessage">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Employee ID</th>
+                        <th>Employee Name</th>
+                        <th>Department</th>
+                        <th>Review Period</th>
+                        <th>Rating</th>
+                        <th>Reviewer</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <!-- PERFORMANCE RECORDS -->
+                    <tr *ngFor="let performance of filteredPerformance">
+
+                        <!-- EMPLOYEE ID -->
+                        <td>
+                            <span class="employee-id">
+                {{ performance.employeeId || '—' }}
+              </span>
+                        </td>
+
+                        <!-- EMPLOYEE NAME -->
+                        <td>
+                            <div class="employee-cell">
+
+                                <div class="employee-avatar">
+                                    {{ performance.employeeName ? performance.employeeName.charAt(0).toUpperCase() : '—' }}
+                                </div>
+
+                                <div class="employee-info">
+                                    <strong>
+                    {{ performance.employeeName || '—' }}
+                  </strong>
+
+                                    <span>
+                    {{ performance.employeeId || '—' }}
+                  </span>
+                                </div>
+
+                            </div>
+                        </td>
+
+                        <!-- DEPARTMENT -->
+                        <td>
+                            {{ performance.department || '—' }}
+                        </td>
+
+                        <!-- REVIEW PERIOD -->
+                        <td>
+                            {{ performance.reviewPeriod || '—' }}
+                        </td>
+
+                        <!-- RATING -->
+                        <td>
+                            <span class="rating">
+
+                <ng-container
+                  *ngIf="+performance.rating > 0"
+                >
+                  {{ performance.rating | number:'1.1-1' }}
+
+                  <span class="rating-star">★</span>
+                            </ng-container>
+
+                            <ng-container *ngIf="+performance.rating <= 0">
+                                —
+                            </ng-container>
+
+                            </span>
+                        </td>
+
+                        <!-- REVIEWER -->
+                        <td>
+                            {{ performance.reviewer || '—' }}
+                        </td>
+
+                        <!-- STATUS -->
+                        <td>
+                            <span class="review-status" [ngClass]="getStatusClass(performance.status)">
+                {{ performance.status || 'Pending' }}
+              </span>
+                        </td>
+
+                        <!-- ACTIONS -->
+                        <td>
+                            <div class="action-buttons">
+
+                                <button type="button" class="view-btn" (click)="editPerformance(performance.id)">
+                  {{
+                    performance.status === 'Pending'
+                      ? 'Review'
+                      : 'View'
+                  }}
+                </button>
+
+                                <button type="button" class="delete-btn" (click)="deletePerformance(performance.id)">
+                  Delete
+                </button>
+
+                            </div>
+                        </td>
+
+                    </tr>
+
+                    <!-- NO RECORDS -->
+                    <tr *ngIf="filteredPerformance.length === 0">
+
+                        <td colspan="8" class="no-results">
+
+                            <div class="no-results-content">
+
+                                <div class="no-results-icon">📋</div>
+
+                                <h3>No performance reviews found</h3>
+
+                                <p>
+                                    There are currently no performance reviews matching the selected filter.
+                                </p>
+
+                                <a routerLink="/add-performance-review" class="empty-add-btn">
+                  Add Performance Review
+                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

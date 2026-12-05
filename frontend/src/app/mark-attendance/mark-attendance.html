@@ -1,0 +1,450 @@
+<div class="mark-attendance-page">
+
+    <!-- Page Header -->
+    <div class="page-header">
+
+        <div class="page-title-section">
+
+            <div class="page-title-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M7 3v2M17 3v2M4 9h16M6 4h12a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"
+          />
+          <path d="m8 14 2 2 5-5" />
+        </svg>
+            </div>
+
+            <div class="page-title-content">
+
+                <div class="breadcrumb">
+                    <span>HR Genius</span>
+                    <span>›</span>
+                    <span>Attendance</span>
+                    <span>›</span>
+                    <span>
+            {{ isEditMode ? 'Edit Attendance' : 'Mark Attendance' }}
+          </span>
+                </div>
+
+                <h1>
+                    {{ isEditMode ? 'Edit Attendance' : 'Mark Attendance' }}
+                </h1>
+
+                <p>
+                    {{ isEditMode ? 'Update employee attendance record' : 'Record employee attendance' }}
+                </p>
+
+            </div>
+
+        </div>
+
+        <button type="button" class="back-btn" (click)="cancel()" [disabled]="isLoading">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M19 12H5" />
+        <path d="m12 19-7-7 7-7" />
+      </svg>
+
+      <span>Back to Attendance</span>
+    </button>
+
+    </div>
+
+
+    <!-- Error Message -->
+    @if (errorMessage) {
+
+    <div class="error-message">
+
+        <div class="error-icon">
+            !
+        </div>
+
+        <div class="error-content">
+            <strong>Something went wrong</strong>
+            <span>{{ errorMessage }}</span>
+        </div>
+
+    </div>
+
+    }
+
+
+    <!-- Loading State -->
+    @if (isLoading && isEditMode && !attendance.date) {
+
+    <div class="loading-card">
+
+        <div class="spinner"></div>
+
+        <div>
+            <h3>Loading attendance record</h3>
+            <p>Please wait while the attendance details are loaded.</p>
+        </div>
+
+    </div>
+
+    }
+
+
+    <!-- Attendance Form -->
+    @if (!isLoading || attendance.date) {
+
+    <div class="form-card">
+
+        <!-- Card Header -->
+        <div class="card-header">
+
+            <div class="card-heading">
+
+                <div class="card-heading-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M7 3v2M17 3v2M4 9h16M6 4h12a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"
+              />
+              <path d="M8 13h2M14 13h2M8 17h2M14 17h2" />
+            </svg>
+                </div>
+
+                <div>
+                    <h2>Attendance Information</h2>
+                    <p>
+                        Enter the employee attendance details below.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="record-badge">
+                <span class="record-dot"></span> {{ isEditMode ? 'Edit Record' : 'New Record' }}
+            </div>
+
+        </div>
+
+
+        <!-- Form -->
+        <form (ngSubmit)="saveAttendance()" #attendanceForm="ngForm">
+
+            <!-- Section: Attendance Details -->
+            <div class="form-section">
+
+                <div class="section-heading">
+
+                    <div class="section-number">
+                        01
+                    </div>
+
+                    <div>
+                        <h3>Attendance Details</h3>
+                        <p>Select the employee and attendance status.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="form-grid">
+
+                    <!-- Employee -->
+                    <div class="form-group">
+
+                        <label for="employee">
+                Employee
+                <span class="required">*</span>
+              </label>
+
+                        <div class="input-wrapper select-wrapper">
+
+                            <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+
+                            <select id="employee" [(ngModel)]="selectedEmployee" name="employee" required [disabled]="isLoading">
+                  <option value="">
+                    Select Employee
+                  </option>
+
+                  <option value="EMP001 - Aditya Sharma">
+                    EMP001 - Aditya Sharma
+                  </option>
+
+                  <option value="EMP002 - Rahul Kumar">
+                    EMP002 - Rahul Kumar
+                  </option>
+
+                  <option value="EMP003 - Priya Singh">
+                    EMP003 - Priya Singh
+                  </option>
+
+                  <option value="EMP004 - Ananya Mehta">
+                    EMP004 - Ananya Mehta
+                  </option>
+                </select>
+
+                        </div>
+
+                        <span class="field-hint">
+                Choose the employee for this attendance record.
+              </span>
+
+                    </div>
+
+
+                    <!-- Date -->
+                    <div class="form-group">
+
+                        <label for="date">
+                Date
+                <span class="required">*</span>
+              </label>
+
+                        <div class="input-wrapper">
+
+                            <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect
+                    x="3"
+                    y="4"
+                    width="18"
+                    height="17"
+                    rx="2"
+                  />
+                  <path d="M16 2v4M8 2v4M3 10h18" />
+                </svg>
+
+                            <input id="date" type="date" [(ngModel)]="attendance.date" name="date" required [disabled]="isLoading" />
+
+                        </div>
+
+                        <span class="field-hint">
+                Select the date for the attendance entry.
+              </span>
+
+                    </div>
+
+
+                    <!-- Status -->
+                    <div class="form-group">
+
+                        <label for="status">
+                Attendance Status
+                <span class="required">*</span>
+              </label>
+
+                        <div class="input-wrapper select-wrapper">
+
+                            <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m8 12 2.5 2.5L16 9" />
+                </svg>
+
+                            <select id="status" [(ngModel)]="attendance.status" name="status" required [disabled]="isLoading">
+                  <option value="">
+                    Select Status
+                  </option>
+
+                  <option value="Present">
+                    Present
+                  </option>
+
+                  <option value="Absent">
+                    Absent
+                  </option>
+
+                  <option value="Half Day">
+                    Half Day
+                  </option>
+
+                  <option value="On Leave">
+                    On Leave
+                  </option>
+                </select>
+
+                        </div>
+
+                        <span class="field-hint">
+                Select the employee's attendance status.
+              </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Section: Working Hours -->
+            <div class="form-section">
+
+                <div class="section-heading">
+
+                    <div class="section-number">
+                        02
+                    </div>
+
+                    <div>
+                        <h3>Working Hours</h3>
+                        <p>Enter check-in and check-out times when applicable.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="form-grid">
+
+                    <!-- Check-in -->
+                    <div class="form-group">
+
+                        <label for="checkIn">
+                Check-in Time
+              </label>
+
+                        <div class="input-wrapper">
+
+                            <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+
+                            <input id="checkIn" type="time" [(ngModel)]="attendance.checkIn" name="checkIn" [disabled]="isLoading" />
+
+                        </div>
+
+                        <span class="field-hint">
+                Record when the employee started work.
+              </span>
+
+                    </div>
+
+
+                    <!-- Check-out -->
+                    <div class="form-group">
+
+                        <label for="checkOut">
+                Check-out Time
+              </label>
+
+                        <div class="input-wrapper">
+
+                            <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+
+                            <input id="checkOut" type="time" [(ngModel)]="attendance.checkOut" name="checkOut" [disabled]="isLoading" />
+
+                        </div>
+
+                        <span class="field-hint">
+                Record when the employee finished work.
+              </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Section: Remarks -->
+            <div class="form-section remarks-section">
+
+                <div class="section-heading">
+
+                    <div class="section-number">
+                        03
+                    </div>
+
+                    <div>
+                        <h3>Additional Information</h3>
+                        <p>Add any notes or remarks related to this record.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="form-group full-width">
+
+                    <label for="remarks">
+              Remarks
+            </label>
+
+                    <div class="textarea-wrapper">
+
+                        <svg class="textarea-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 4h16v16H4z" />
+                <path d="M8 9h8M8 13h8M8 17h5" />
+              </svg>
+
+                        <textarea id="remarks" rows="5" placeholder="Enter remarks if required..." [(ngModel)]="attendance.remarks" name="remarks" [disabled]="isLoading"></textarea>
+
+                    </div>
+
+                    <span class="field-hint">
+              Optional notes about late arrival, early departure, or other attendance details.
+            </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+
+                <div class="action-note">
+                    <span class="required">*</span> Required fields
+                </div>
+
+                <div class="action-buttons">
+
+                    <button type="button" class="cancel-btn" (click)="cancel()" [disabled]="isLoading">
+              Cancel
+            </button>
+
+                    <button type="submit" class="save-btn" [disabled]="isLoading">
+
+              @if (isLoading) {
+
+                <span class="button-spinner"></span>
+
+                <span>
+                  {{
+                    isEditMode
+                      ? 'Updating...'
+                      : 'Saving...'
+                  }}
+                </span>
+
+              } @else {
+
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12.5 9.5 17 19 7.5" />
+                </svg>
+
+                <span>
+                  {{
+                    isEditMode
+                      ? 'Update Attendance'
+                      : 'Save Attendance'
+                  }}
+                </span>
+
+              }
+
+            </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    }
+
+</div>

@@ -1,0 +1,861 @@
+/* =========================================================
+   Leave Management Page
+========================================================= */
+
+.leave-management-page {
+    min-height: 100vh;
+    padding: 34px 40px 50px;
+    background: #f5f7fb;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   Page Header
+========================================================= */
+
+.page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.page-title-section {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.page-title-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    background: #eaf2ff;
+    border: 1px solid #d8e7ff;
+    border-radius: 13px;
+    color: #2563eb;
+}
+
+.page-title-icon svg {
+    width: 25px;
+    height: 25px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.page-title-content {
+    min-width: 0;
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    color: #7b8494;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.breadcrumb span:nth-child(2) {
+    color: #b0b7c3;
+    font-size: 16px;
+}
+
+.page-title-content h1 {
+    margin: 0;
+    color: #172033;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.page-title-content p {
+    margin: 8px 0 0;
+    color: #7b8494;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   Add Button
+========================================================= */
+
+.add-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 43px;
+    padding: 0 17px;
+    flex-shrink: 0;
+    background: #2563eb;
+    color: #ffffff;
+    border: 1px solid #2563eb;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 3px 8px rgba(37, 99, 235, 0.17);
+    transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.add-btn svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.add-btn:hover {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    box-shadow: 0 5px 12px rgba(37, 99, 235, 0.22);
+}
+
+.add-btn:active {
+    transform: translateY(1px);
+}
+
+
+/* =========================================================
+   Statistics
+========================================================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #e8ecf2;
+    border-radius: 13px;
+    box-shadow: 0 3px 14px rgba(15, 23, 42, 0.045);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.065);
+}
+
+.stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 11px;
+}
+
+.stat-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.total-icon {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.pending-icon {
+    background: #fff7ed;
+    color: #ea580c;
+}
+
+.approved-icon {
+    background: #ecfdf5;
+    color: #059669;
+}
+
+.rejected-icon {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.stat-content {
+    min-width: 0;
+}
+
+.stat-content h3 {
+    margin: 0;
+    color: #172033;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.stat-content p {
+    margin: 5px 0 0;
+    color: #7b8494;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+
+/* =========================================================
+   Content Card
+========================================================= */
+
+.content-card {
+    background: #ffffff;
+    border: 1px solid #e8ecf2;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   Card Header
+========================================================= */
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 23px 25px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.card-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 41px;
+    height: 41px;
+    flex-shrink: 0;
+    background: #eff6ff;
+    border-radius: 10px;
+    color: #2563eb;
+}
+
+.card-heading-icon svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.card-heading h2 {
+    margin: 0;
+    color: #172033;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.card-heading p {
+    margin: 5px 0 0;
+    color: #7b8494;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+
+/* =========================================================
+   Search & Filter
+========================================================= */
+
+.search-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.search-box,
+.filter-box {
+    position: relative;
+}
+
+.search-box {
+    width: 225px;
+}
+
+.filter-box {
+    width: 150px;
+}
+
+.search-box svg,
+.filter-box svg {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    width: 16px;
+    height: 16px;
+    color: #98a2b3;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.search-box input,
+.filter-box select {
+    width: 100%;
+    min-height: 40px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #d9dee7;
+    border-radius: 8px;
+    color: #344054;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.search-box input {
+    padding: 0 12px 0 37px;
+}
+
+.filter-box select {
+    padding: 0 30px 0 36px;
+    appearance: none;
+    cursor: pointer;
+}
+
+.filter-box::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    width: 6px;
+    height: 6px;
+    border-right: 1.5px solid #667085;
+    border-bottom: 1.5px solid #667085;
+    transform: translateY(-65%) rotate(45deg);
+    pointer-events: none;
+}
+
+.search-box input::placeholder {
+    color: #98a2b3;
+}
+
+.search-box input:hover,
+.filter-box select:hover {
+    border-color: #c4cad5;
+}
+
+.search-box input:focus,
+.filter-box select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.09);
+}
+
+
+/* =========================================================
+   Table
+========================================================= */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 1080px;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #f8fafc;
+}
+
+th {
+    padding: 13px 17px;
+    text-align: left;
+    color: #667085;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border-bottom: 1px solid #e9edf2;
+}
+
+td {
+    padding: 15px 17px;
+    color: #475467;
+    font-size: 13px;
+    vertical-align: middle;
+    border-bottom: 1px solid #eef1f4;
+}
+
+tbody tr {
+    transition: background 0.15s ease;
+}
+
+tbody tr:hover {
+    background: #f9fbff;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* =========================================================
+   Leave ID
+========================================================= */
+
+.leave-id {
+    display: inline-flex;
+    align-items: center;
+    min-height: 27px;
+    padding: 0 8px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   Employee Cell
+========================================================= */
+
+.employee-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 180px;
+}
+
+.employee-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    background: #eaf2ff;
+    color: #2563eb;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.employee-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 3px;
+}
+
+.employee-info strong {
+    overflow: hidden;
+    color: #172033;
+    font-size: 13px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.employee-info span {
+    color: #98a2b3;
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   Leave Type
+========================================================= */
+
+.leave-type {
+    color: #344054;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   Dates
+========================================================= */
+
+.date-value {
+    color: #475467;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   Days
+========================================================= */
+
+.days-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 27px;
+    padding: 0 7px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    color: #344054;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   Status
+========================================================= */
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 27px;
+    padding: 0 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.status.pending {
+    background: #fff7ed;
+    color: #c2410c;
+}
+
+.status.pending .status-dot {
+    background: #f97316;
+}
+
+.status.approved {
+    background: #ecfdf5;
+    color: #047857;
+}
+
+.status.approved .status-dot {
+    background: #10b981;
+}
+
+.status.rejected {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.status.rejected .status-dot {
+    background: #ef4444;
+}
+
+
+/* =========================================================
+   Reason
+========================================================= */
+
+.reason {
+    display: block;
+    max-width: 180px;
+    overflow: hidden;
+    color: #667085;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   Action Buttons
+========================================================= */
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+}
+
+.edit-btn,
+.delete-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 31px;
+    padding: 0 9px;
+    border-radius: 7px;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.edit-btn svg,
+.delete-btn svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.edit-btn {
+    background: #eff6ff;
+    color: #2563eb;
+    border: 1px solid #dbeafe;
+}
+
+.edit-btn:hover {
+    background: #dbeafe;
+    border-color: #bfdbfe;
+}
+
+.delete-btn {
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fee2e2;
+}
+
+.delete-btn:hover {
+    background: #fee2e2;
+    border-color: #fecaca;
+}
+
+.edit-btn:active,
+.delete-btn:active {
+    transform: translateY(1px);
+}
+
+
+/* =========================================================
+   Empty State
+========================================================= */
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 260px;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 14px;
+    background: #f1f5f9;
+    border-radius: 14px;
+    color: #94a3b8;
+}
+
+.empty-icon svg {
+    width: 25px;
+    height: 25px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.empty-state h3 {
+    margin: 0;
+    color: #344054;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.empty-state p {
+    margin: 6px 0 0;
+    color: #98a2b3;
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   Responsive - Tablet
+========================================================= */
+
+@media (max-width: 1100px) {
+    .leave-management-page {
+        padding: 28px 24px 40px;
+    }
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .search-area {
+        width: 100%;
+    }
+    .search-box {
+        flex: 1;
+        width: auto;
+    }
+    .filter-box {
+        width: 170px;
+    }
+}
+
+
+/* =========================================================
+   Responsive - Mobile
+========================================================= */
+
+@media (max-width: 768px) {
+    .leave-management-page {
+        padding: 22px 18px 35px;
+    }
+    .page-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+    }
+    .page-title-section {
+        gap: 13px;
+    }
+    .page-title-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 11px;
+    }
+    .page-title-icon svg {
+        width: 22px;
+        height: 22px;
+    }
+    .page-title-content h1 {
+        font-size: 26px;
+    }
+    .add-btn {
+        width: 100%;
+    }
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    .card-header {
+        padding: 20px;
+    }
+    .search-area {
+        flex-direction: column;
+        width: 100%;
+    }
+    .search-box,
+    .filter-box {
+        width: 100%;
+    }
+    .search-box input,
+    .filter-box select {
+        width: 100%;
+    }
+    .action-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .edit-btn,
+    .delete-btn {
+        width: 100%;
+    }
+}
+
+
+/* =========================================================
+   Responsive - Small Mobile
+========================================================= */
+
+@media (max-width: 480px) {
+    .leave-management-page {
+        padding: 18px 14px 30px;
+    }
+    .page-title-section {
+        gap: 11px;
+    }
+    .page-title-icon {
+        width: 40px;
+        height: 40px;
+    }
+    .page-title-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+    .breadcrumb {
+        gap: 5px;
+        font-size: 11px;
+    }
+    .page-title-content h1 {
+        font-size: 23px;
+    }
+    .page-title-content p {
+        font-size: 13px;
+    }
+    .stat-card {
+        padding: 17px;
+    }
+    .stat-icon {
+        width: 42px;
+        height: 42px;
+    }
+    .stat-content h3 {
+        font-size: 22px;
+    }
+    .card-header {
+        padding: 18px;
+    }
+    .card-heading h2 {
+        font-size: 17px;
+    }
+}

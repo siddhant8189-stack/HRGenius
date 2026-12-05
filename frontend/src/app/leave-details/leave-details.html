@@ -1,0 +1,326 @@
+<div class="page">
+
+    <!-- Header -->
+    <div class="header">
+
+        <div>
+
+            <div class="breadcrumb">
+                Leave Management
+                <span>›</span> Leave Details
+            </div>
+
+            <h1>Leave Details</h1>
+
+            <p>
+                View employee leave request details
+            </p>
+
+        </div>
+
+
+        <button type="button" class="back-btn" (click)="backToLeaveManagement()" [disabled]="isProcessing">
+            ← Back to Leave Management
+        </button>
+
+    </div>
+
+
+    <!-- Error -->
+    @if (errorMessage) {
+
+    <div class="error-message">
+
+        <span class="error-icon">!</span>
+
+        <span>
+                {{ errorMessage }}
+            </span>
+
+    </div>
+
+    }
+
+
+    <!-- Loading -->
+    @if (isLoading) {
+
+    <div class="loading-card">
+
+        <div class="spinner"></div>
+
+        <p>
+            Loading leave request...
+        </p>
+
+    </div>
+
+    }
+
+
+    <!-- Leave Details -->
+    @if (!isLoading && leave) {
+
+    <div class="details-card">
+
+
+        <!-- Employee Header -->
+        <div class="employee-header">
+
+            <div class="employee-avatar">
+
+                {{ leave.employeeName ? leave.employeeName.charAt(0).toUpperCase() : '?' }}
+
+            </div>
+
+
+            <div class="employee-info">
+
+                <h2>
+                    {{ leave.employeeName }}
+                </h2>
+
+                <p>
+                    Employee ID: {{ leave.employeeId }}
+                </p>
+
+            </div>
+
+
+            <span class="status" [ngClass]="getStatusClass(leave.status)">
+                    {{ leave.status }}
+                </span>
+
+        </div>
+
+
+        <!-- Leave Information -->
+        <div class="section">
+
+            <h3>Leave Information</h3>
+
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+
+                    <span>Leave ID</span>
+
+                    <strong>
+                            {{ leave.id }}
+                        </strong>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <span>Leave Type</span>
+
+                    <strong>
+                            {{ leave.leaveType }}
+                        </strong>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <span>Start Date</span>
+
+                    <strong>
+                            {{ formatDate(leave.startDate) }}
+                        </strong>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <span>End Date</span>
+
+                    <strong>
+                            {{ formatDate(leave.endDate) }}
+                        </strong>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <span>Total Days</span>
+
+                    <strong>
+                            {{ leave.numberOfDays }}
+                            {{
+                                leave.numberOfDays === 1
+                                    ? 'Day'
+                                    : 'Days'
+                            }}
+                        </strong>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <span>Applied Date</span>
+
+                    <strong>
+                            {{ formatDate(leave.appliedDate) }}
+                        </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Reason -->
+        <div class="section">
+
+            <h3>Reason for Leave</h3>
+
+            <div class="reason-box">
+
+                {{ leave.reason || 'No reason provided.' }}
+
+            </div>
+
+        </div>
+
+
+        <!-- Remarks -->
+        @if (leave.remarks) {
+
+        <div class="section">
+
+            <h3>Remarks</h3>
+
+            <div class="reason-box">
+
+                {{ leave.remarks }}
+
+            </div>
+
+        </div>
+
+        }
+
+
+        <!-- Employee Information -->
+        <div class="section">
+
+            <h3>Employee Information</h3>
+
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+
+                    <span>Employee Name</span>
+
+                    <strong>
+                            {{ leave.employeeName }}
+                        </strong>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <span>Employee ID</span>
+
+                    <strong>
+                            {{ leave.employeeId }}
+                        </strong>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <span>Request Status</span>
+
+                    <strong>
+                            {{ leave.status }}
+                        </strong>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <span>Applied Date</span>
+
+                    <strong>
+                            {{ formatDate(leave.appliedDate) }}
+                        </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Actions -->
+        @if ( leave.status?.toLowerCase() === 'pending' ) {
+
+        <div class="actions">
+
+            <button type="button" class="reject-btn" (click)="rejectLeave()" [disabled]="isProcessing">
+
+                        @if (isProcessing) {
+                            Processing...
+                        } @else {
+                            Reject Leave
+                        }
+
+                    </button>
+
+
+            <button type="button" class="approve-btn" (click)="approveLeave()" [disabled]="isProcessing">
+
+                        @if (isProcessing) {
+                            Processing...
+                        } @else {
+                            Approve Leave
+                        }
+
+                    </button>
+
+        </div>
+
+        }
+
+    </div>
+
+    }
+
+
+    <!-- No Leave -->
+    @if (!isLoading && !leave && !errorMessage) {
+
+    <div class="empty-card">
+
+        <div class="empty-icon">
+            ?
+        </div>
+
+        <h2>Leave request not found</h2>
+
+        <p>
+            The requested leave record could not be found.
+        </p>
+
+        <button type="button" class="back-btn" (click)="backToLeaveManagement()">
+                Back to Leave Management
+            </button>
+
+    </div>
+
+    }
+
+</div>

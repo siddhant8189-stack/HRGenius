@@ -1,0 +1,451 @@
+<div class="add-employee-page">
+
+    <!-- =====================================================
+       PAGE HEADER
+       ===================================================== -->
+
+    <div class="page-header">
+
+        <div class="page-title-section">
+
+            <div class="page-title-icon">
+
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M19 8v6"></path>
+          <path d="M22 11h-6"></path>
+        </svg>
+
+            </div>
+
+            <div class="page-title-content">
+
+                <div class="breadcrumb">
+
+                    <span>HR Genius</span>
+                    <span>›</span>
+                    <span>Employees</span>
+                    <span>›</span>
+                    <span>Add Employee</span>
+
+                </div>
+
+                <h1>
+                    Add Employee
+                </h1>
+
+                <p>
+                    Add a new employee to HR Genius
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+       FORM CARD
+       ===================================================== -->
+
+    <div class="form-card">
+
+        <div class="form-card-header">
+
+            <div>
+
+                <div class="section-label">
+                    Employee Management
+                </div>
+
+                <h2>
+                    Employee Information
+                </h2>
+
+                <p>
+                    Enter the employee's details below
+                </p>
+
+            </div>
+
+            <div class="header-badge">
+
+                <span class="badge-dot"></span> New Employee
+
+            </div>
+
+        </div>
+
+
+        <form (ngSubmit)="saveEmployee()">
+
+
+            <!-- =================================================
+           BASIC INFORMATION
+           ================================================= -->
+
+            <div class="form-section">
+
+                <div class="section-title">
+
+                    <div class="section-icon">
+
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 21c0-3.3 3.6-6 8-6s8 2.7 8 6"></path>
+            </svg>
+
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Basic Information
+                        </h3>
+
+                        <p>
+                            Personal and contact information
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-grid">
+
+
+                    <!-- Employee ID -->
+
+                    <div class="form-group">
+
+                        <label for="employeeId">
+              Employee ID
+              <span>*</span>
+            </label>
+
+                        <input id="employeeId" type="text" name="id" [(ngModel)]="employee.id" placeholder="EMP005" required />
+
+                        <small>
+              A unique ID for the employee
+            </small>
+
+                    </div>
+
+
+                    <!-- Full Name -->
+
+                    <div class="form-group">
+
+                        <label for="employeeName">
+              Full Name
+              <span>*</span>
+            </label>
+
+                        <input id="employeeName" type="text" name="name" [(ngModel)]="employee.name" placeholder="Enter full name" required />
+
+                    </div>
+
+
+                    <!-- Email -->
+
+                    <div class="form-group">
+
+                        <label for="employeeEmail">
+              Email
+              <span>*</span>
+            </label>
+
+                        <input id="employeeEmail" type="email" name="email" [(ngModel)]="employee.email" placeholder="employee@hrgenius.com" required autocomplete="email" />
+
+                    </div>
+
+
+                    <!-- Phone -->
+
+                    <div class="form-group">
+
+                        <label for="employeePhone">
+              Phone
+            </label>
+
+                        <input id="employeePhone" type="tel" name="phone" [(ngModel)]="employee.phone" placeholder="Enter phone number" autocomplete="tel" />
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+           JOB INFORMATION
+           ================================================= -->
+
+            <div class="form-section">
+
+                <div class="section-title">
+
+                    <div class="section-icon">
+
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect
+                x="3"
+                y="5"
+                width="18"
+                height="16"
+                rx="2"
+              ></rect>
+
+              <path d="M8 3v4"></path>
+
+              <path d="M16 3v4"></path>
+
+              <path d="M3 10h18"></path>
+
+              <path d="M8 14h.01"></path>
+
+              <path d="M12 14h.01"></path>
+
+              <path d="M16 14h.01"></path>
+
+              <path d="M8 18h.01"></path>
+
+              <path d="M12 18h.01"></path>
+
+              <path d="M16 18h.01"></path>
+            </svg>
+
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Job Information
+                        </h3>
+
+                        <p>
+                            Department, position and employment details
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-grid">
+
+
+                    <!-- Department -->
+
+                    <div class="form-group">
+
+                        <label for="department">
+              Department
+            </label>
+
+                        <div class="select-wrapper">
+
+                            <select id="department" name="department" [(ngModel)]="employee.department">
+
+                <option value="IT">
+                  IT
+                </option>
+
+                <option value="Human Resources">
+                  Human Resources
+                </option>
+
+                <option value="Finance">
+                  Finance
+                </option>
+
+                <option value="Marketing">
+                  Marketing
+                </option>
+
+                <option value="Design">
+                  Design
+                </option>
+
+                <option value="Analytics">
+                  Analytics
+                </option>
+
+              </select>
+
+                            <span class="select-arrow">
+
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+
+              </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Position -->
+
+                    <div class="form-group">
+
+                        <label for="position">
+              Position
+              <span>*</span>
+            </label>
+
+                        <input id="position" type="text" name="position" [(ngModel)]="employee.position" placeholder="Software Developer" required />
+
+                    </div>
+
+
+                    <!-- Joining Date -->
+
+                    <div class="form-group">
+
+                        <label for="joiningDate">
+              Joining Date
+              <span>*</span>
+            </label>
+
+                        <input id="joiningDate" type="date" name="joiningDate" [(ngModel)]="employee.joiningDate" required />
+
+                    </div>
+
+
+                    <!-- Status -->
+
+                    <div class="form-group">
+
+                        <label for="status">
+              Status
+            </label>
+
+                        <div class="select-wrapper">
+
+                            <select id="status" name="status" [(ngModel)]="employee.status">
+
+                <option value="Active">
+                  Active
+                </option>
+
+                <option value="Inactive">
+                  Inactive
+                </option>
+
+              </select>
+
+                            <span class="select-arrow">
+
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+
+              </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+           REQUIRED FIELD NOTE
+           ================================================= -->
+
+            <div class="form-note">
+
+                <span class="required-symbol">
+          *
+        </span>
+
+                <span>
+          Required fields
+        </span>
+
+            </div>
+
+
+            <!-- =================================================
+           FORM ACTIONS
+           ================================================= -->
+
+            <div class="form-actions">
+
+                <button type="button" class="cancel-button" (click)="cancel()">
+
+          <svg
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          >
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+
+          <span>
+            Cancel
+          </span>
+
+        </button>
+
+
+                <button type="submit" class="save-button">
+
+          <svg
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"></path>
+            <path d="M8 3v6h8V3"></path>
+            <path d="M8 21v-7h8v7"></path>
+          </svg>
+
+          <span>
+            Save Employee
+          </span>
+
+        </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

@@ -1,0 +1,415 @@
+<div class="payroll-page">
+
+    <!-- Page Header -->
+    <div class="page-header">
+
+        <div>
+            <div class="breadcrumb">
+                Payroll
+                <span>›</span> Employee Payroll
+            </div>
+
+            <h1>Payroll</h1>
+
+            <p>
+                Manage employee salaries and payroll processing
+            </p>
+        </div>
+
+        <a routerLink="/process-payroll" class="process-btn">
+            <span class="process-icon">+</span>
+            <span>Process Payroll</span>
+        </a>
+
+    </div>
+
+
+    <!-- Error Message -->
+    @if (errorMessage) {
+
+    <div class="error-message">
+
+        <span class="error-icon">!</span>
+
+        <span>
+                {{ errorMessage }}
+            </span>
+
+        <button type="button" class="retry-btn" (click)="refreshPayrolls()">
+                Retry
+            </button>
+
+    </div>
+
+    }
+
+
+    <!-- Statistics -->
+    <div class="stats-grid">
+
+        <!-- Total Records -->
+        <div class="stat-card">
+
+            <div class="stat-icon total-icon">
+                #
+            </div>
+
+            <div class="stat-content">
+
+                <h3>
+                    {{ getTotalCount() }}
+                </h3>
+
+                <p>
+                    Total Payroll Records
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Total Net Payroll -->
+        <div class="stat-card">
+
+            <div class="stat-icon salary-icon">
+                ₹
+            </div>
+
+            <div class="stat-content">
+
+                <h3>
+                    ₹{{ getTotalNetSalary() | number:'1.0-0' }}
+                </h3>
+
+                <p>
+                    Total Net Payroll
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Processed -->
+        <div class="stat-card">
+
+            <div class="stat-icon processed-icon">
+                ✓
+            </div>
+
+            <div class="stat-content">
+
+                <h3>
+                    {{ getProcessedCount() }}
+                </h3>
+
+                <p>
+                    Processed
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Pending -->
+        <div class="stat-card">
+
+            <div class="stat-icon pending-icon">
+                ⏳
+            </div>
+
+            <div class="stat-content">
+
+                <h3>
+                    {{ getPendingCount() }}
+                </h3>
+
+                <p>
+                    Pending
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Payroll Card -->
+    <div class="payroll-card">
+
+        <!-- Card Header -->
+        <div class="card-header">
+
+            <div>
+
+                <h2>
+                    Employee Payroll
+                </h2>
+
+                <p>
+                    View and manage employee payroll records
+                </p>
+
+            </div>
+
+            <button type="button" class="refresh-btn" (click)="refreshPayrolls()" [disabled]="isLoading">
+                ↻
+                Refresh
+            </button>
+
+        </div>
+
+
+        <!-- Search + Filters -->
+        <div class="toolbar">
+
+            <div class="search-box">
+
+                <span class="search-icon">⌕</span>
+
+                <input type="text" placeholder="Search by employee, payroll ID or status..." [(ngModel)]="searchText" />
+
+            </div>
+
+
+            <div class="status-filter">
+
+                <button type="button" [class.active]="selectedStatus === 'All'" (click)="filterPayroll('All')">
+                    All
+                </button>
+
+                <button type="button" [class.active]="selectedStatus === 'Processed'" (click)="filterPayroll('Processed')">
+                    Processed
+                </button>
+
+                <button type="button" [class.active]="selectedStatus === 'Pending'" (click)="filterPayroll('Pending')">
+                    Pending
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Loading State -->
+        @if (isLoading) {
+
+        <div class="loading-card">
+
+            <div class="spinner"></div>
+
+            <h3>
+                Loading payroll...
+            </h3>
+
+            <p>
+                Please wait while payroll records are loaded.
+            </p>
+
+        </div>
+
+        }
+
+
+        <!-- Payroll Table -->
+        @if (!isLoading) {
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Payroll ID</th>
+
+                        <th>Employee</th>
+
+                        <th>Pay Period</th>
+
+                        <th>Basic Salary</th>
+
+                        <th>Allowances</th>
+
+                        <th>Deductions</th>
+
+                        <th>Net Salary</th>
+
+                        <th>Status</th>
+
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    <!-- Payroll Records -->
+                    @for ( payroll of filteredPayroll; track payroll.id ) {
+
+                    <tr>
+
+                        <!-- Payroll ID -->
+                        <td>
+
+                            <span class="payroll-id">
+                                        {{ payroll.id }}
+                                    </span>
+
+                        </td>
+
+
+                        <!-- Employee -->
+                        <td>
+
+                            <div class="employee-cell">
+
+                                <div class="employee-avatar">
+
+                                    {{ payroll.employeeName ? payroll.employeeName .charAt(0) .toUpperCase() : '?' }}
+
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                                {{ payroll.employeeName }}
+                                            </strong>
+
+                                    <span>
+                                                {{ payroll.employeeId }}
+                                            </span>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- Pay Period -->
+                        <td>
+
+                            <span class="pay-period">
+                                        {{ payroll.payPeriod }}
+                                    </span>
+
+                        </td>
+
+
+                        <!-- Basic Salary -->
+                        <td>
+
+                            ₹{{ payroll.basicSalary | number:'1.0-2' }}
+
+                        </td>
+
+
+                        <!-- Allowances -->
+                        <td>
+
+                            <span class="positive-amount">
+                                        + ₹{{ payroll.allowances | number:'1.0-2' }}
+                                    </span>
+
+                        </td>
+
+
+                        <!-- Deductions -->
+                        <td>
+
+                            <span class="negative-amount">
+                                        - ₹{{ payroll.deductions | number:'1.0-2' }}
+                                    </span>
+
+                        </td>
+
+
+                        <!-- Net Salary -->
+                        <td>
+
+                            <strong class="net-salary">
+                                        ₹{{ payroll.netSalary | number:'1.0-2' }}
+                                    </strong>
+
+                        </td>
+
+
+                        <!-- Status -->
+                        <td>
+
+                            <span class="payroll-status" [ngClass]="getStatusClass(payroll.status)">
+                                        <span class="status-dot"></span> {{ payroll.status }}
+                            </span>
+
+                        </td>
+
+
+                        <!-- Actions -->
+                        <td>
+
+                            <div class="action-buttons">
+
+                                <button type="button" class="edit-btn" (click)="editPayroll(payroll.id)">
+                                            Edit
+                                        </button>
+
+                                <button type="button" class="delete-btn" (click)="deletePayroll(payroll.id)">
+                                            Delete
+                                        </button>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    }
+
+
+                    <!-- Empty State -->
+                    @if (filteredPayroll.length === 0) {
+
+                    <tr>
+
+                        <td colspan="9" class="no-results">
+
+                            <div class="empty-state">
+
+                                <div class="empty-icon">
+                                    ₹
+                                </div>
+
+                                <h3>
+                                    No payroll records found
+                                </h3>
+
+                                <p>
+                                    Try changing your search or status filter.
+                                </p>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        }
+
+    </div>
+
+</div>

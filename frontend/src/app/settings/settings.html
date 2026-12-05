@@ -1,0 +1,438 @@
+<div class="settings-page">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+
+        <div class="page-header-content">
+
+            <div class="breadcrumb">
+                <span>Administration</span>
+                <span>›</span>
+                <span>Settings</span>
+            </div>
+
+            <h1>Settings</h1>
+
+            <p>
+                Manage your HR Genius account, company information, and system preferences.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- SUCCESS MESSAGE -->
+    <div *ngIf="successMessage" class="success-message">
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+        <div>
+            <strong>Changes saved</strong>
+            <p>{{ successMessage }}</p>
+        </div>
+
+    </div>
+
+
+    <!-- ERROR MESSAGE -->
+    <div *ngIf="errorMessage" class="error-message">
+
+        <div class="error-icon">
+            !
+        </div>
+
+        <div>
+            <strong>Unable to save changes</strong>
+            <p>{{ errorMessage }}</p>
+        </div>
+
+    </div>
+
+
+    <!-- PROFILE SETTINGS -->
+    <div class="settings-card">
+
+        <div class="card-header">
+
+            <div class="card-icon profile-icon">
+                👤
+            </div>
+
+            <div>
+                <h2>Profile Settings</h2>
+
+                <p>
+                    Update your administrator profile information.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="form-grid">
+
+            <!-- FULL NAME -->
+            <div class="form-group">
+
+                <label for="profileName">
+          Full Name
+        </label>
+
+                <input id="profileName" type="text" [(ngModel)]="profileName" placeholder="Enter your full name" (ngModelChange)="resetMessages()" />
+
+            </div>
+
+
+            <!-- EMAIL -->
+            <div class="form-group">
+
+                <label for="profileEmail">
+          Email
+        </label>
+
+                <input id="profileEmail" type="email" [(ngModel)]="profileEmail" placeholder="Enter your email" (ngModelChange)="resetMessages()" />
+
+            </div>
+
+
+            <!-- ROLE -->
+            <div class="form-group">
+
+                <label for="profileRole">
+          Role
+        </label>
+
+                <input id="profileRole" type="text" [(ngModel)]="profileRole" readonly />
+
+            </div>
+
+        </div>
+
+
+        <div class="card-actions">
+
+            <button type="button" class="save-btn" (click)="saveProfile()" [disabled]="isSavingProfile">
+
+        <span
+          *ngIf="isSavingProfile"
+          class="button-spinner"
+        ></span>
+
+        <span>
+          {{
+            isSavingProfile
+              ? 'Saving...'
+              : 'Save Profile'
+          }}
+        </span>
+
+      </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- COMPANY INFORMATION -->
+    <div class="settings-card">
+
+        <div class="card-header">
+
+            <div class="card-icon company-icon">
+                🏢
+            </div>
+
+            <div>
+                <h2>Company Information</h2>
+
+                <p>
+                    Manage your company information used throughout HR Genius.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="form-grid">
+
+            <!-- COMPANY NAME -->
+            <div class="form-group">
+
+                <label for="companyName">
+          Company Name
+        </label>
+
+                <input id="companyName" type="text" [(ngModel)]="companyName" placeholder="Enter company name" (ngModelChange)="resetMessages()" />
+
+            </div>
+
+
+            <!-- COMPANY EMAIL -->
+            <div class="form-group">
+
+                <label for="companyEmail">
+          Company Email
+        </label>
+
+                <input id="companyEmail" type="email" [(ngModel)]="companyEmail" placeholder="Enter company email" (ngModelChange)="resetMessages()" />
+
+            </div>
+
+
+            <!-- COMPANY PHONE -->
+            <div class="form-group">
+
+                <label for="companyPhone">
+          Company Phone
+        </label>
+
+                <input id="companyPhone" type="tel" [(ngModel)]="companyPhone" placeholder="Enter company phone" (ngModelChange)="resetMessages()" />
+
+            </div>
+
+
+            <!-- COMPANY ADDRESS -->
+            <div class="form-group">
+
+                <label for="companyAddress">
+          Company Location
+        </label>
+
+                <input id="companyAddress" type="text" [(ngModel)]="companyAddress" placeholder="Enter company location" (ngModelChange)="resetMessages()" />
+
+            </div>
+
+        </div>
+
+
+        <div class="card-actions">
+
+            <button type="button" class="save-btn" (click)="saveCompanyInformation()" [disabled]="isSavingCompany">
+
+        <span
+          *ngIf="isSavingCompany"
+          class="button-spinner"
+        ></span>
+
+        <span>
+          {{
+            isSavingCompany
+              ? 'Saving...'
+              : 'Save Company Information'
+          }}
+        </span>
+
+      </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- SYSTEM SETTINGS -->
+    <div class="settings-card">
+
+        <div class="card-header">
+
+            <div class="card-icon system-icon">
+                ⚙
+            </div>
+
+            <div>
+                <h2>System Settings</h2>
+
+                <p>
+                    Configure basic HR Genius system preferences.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- EMAIL NOTIFICATIONS -->
+        <div class="setting-item">
+
+            <div class="setting-content">
+
+                <div class="setting-title-row">
+
+                    <div class="setting-icon">
+                        ✉
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Email Notifications
+                        </h3>
+
+                        <p>
+                            Receive notifications about important HR activities.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <label class="switch">
+
+        <input
+          type="checkbox"
+          [(ngModel)]="emailNotifications"
+          (ngModelChange)="resetMessages()"
+        />
+
+        <span class="slider"></span>
+
+      </label>
+
+        </div>
+
+
+        <!-- LEAVE NOTIFICATIONS -->
+        <div class="setting-item">
+
+            <div class="setting-content">
+
+                <div class="setting-title-row">
+
+                    <div class="setting-icon">
+                        📅
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Leave Request Notifications
+                        </h3>
+
+                        <p>
+                            Get notified when employees submit leave requests.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <label class="switch">
+
+        <input
+          type="checkbox"
+          [(ngModel)]="leaveNotifications"
+          (ngModelChange)="resetMessages()"
+        />
+
+        <span class="slider"></span>
+
+      </label>
+
+        </div>
+
+
+        <!-- PAYROLL NOTIFICATIONS -->
+        <div class="setting-item">
+
+            <div class="setting-content">
+
+                <div class="setting-title-row">
+
+                    <div class="setting-icon">
+                        💳
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Payroll Notifications
+                        </h3>
+
+                        <p>
+                            Receive notifications about payroll processing.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <label class="switch">
+
+        <input
+          type="checkbox"
+          [(ngModel)]="payrollNotifications"
+          (ngModelChange)="resetMessages()"
+        />
+
+        <span class="slider"></span>
+
+      </label>
+
+        </div>
+
+    </div>
+
+
+    <!-- SECURITY -->
+    <div class="settings-card">
+
+        <div class="card-header">
+
+            <div class="card-icon security-icon">
+                🔒
+            </div>
+
+            <div>
+                <h2>Security</h2>
+
+                <p>
+                    Manage your HR Genius account security.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="security-item">
+
+            <div class="security-content">
+
+                <div class="security-icon-small">
+                    🔑
+                </div>
+
+                <div>
+
+                    <h3>
+                        Password
+                    </h3>
+
+                    <p>
+                        Change your account password to keep your account secure.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <a routerLink="/change-password" class="change-password-link">
+        Change Password
+        <span>→</span>
+      </a>
+
+        </div>
+
+    </div>
+
+</div>

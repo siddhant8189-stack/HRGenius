@@ -1,0 +1,447 @@
+<div class="employees-page">
+
+    <!-- =====================================================
+       PAGE HEADER
+       ===================================================== -->
+
+    <div class="page-header">
+
+        <div class="page-title-section">
+
+            <div class="page-title-icon">
+
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M19 8v6"></path>
+          <path d="M22 11h-6"></path>
+        </svg>
+
+            </div>
+
+            <div class="page-title-content">
+
+                <div class="breadcrumb">
+                    <span>HR Genius</span>
+                    <span>›</span>
+                    <span>Employees</span>
+                </div>
+
+                <h1>
+                    Employees
+                </h1>
+
+                <p>
+                    Manage your organization's employees
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Add Employee -->
+
+        <a routerLink="/add-employee" class="add-btn">
+
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M12 5v14"></path>
+        <path d="M5 12h14"></path>
+      </svg>
+
+            <span>
+        Add Employee
+      </span>
+
+        </a>
+
+    </div>
+
+
+    <!-- =====================================================
+       SEARCH / FILTER
+       ===================================================== -->
+
+    <div class="filter-card">
+
+        <div class="search-box">
+
+            <span class="search-icon">
+
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        >
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M16.5 16.5L21 21"></path>
+        </svg>
+
+      </span>
+
+            <input type="text" name="search" placeholder="Search employees by name, email, department..." [value]="searchText" (input)="searchText = $any($event.target).value" />
+
+            <span class="search-hint" *ngIf="!searchText">
+        Search
+      </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+       EMPLOYEE TABLE CARD
+       ===================================================== -->
+
+    <div class="table-card">
+
+
+        <!-- ===================================================
+         TABLE HEADER
+         =================================================== -->
+
+        <div class="table-header">
+
+            <div class="table-title">
+
+                <div class="section-label">
+                    Workforce
+                </div>
+
+                <h2>
+                    Employee List
+                </h2>
+
+                <p>
+                    View and manage all employees
+                </p>
+
+            </div>
+
+
+            <div class="employee-count">
+
+                <div class="count-icon">
+
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+
+                </div>
+
+                <div class="count-content">
+
+                    <span class="count-number">
+            {{ filteredEmployees.length }}
+          </span>
+
+                    <span class="count-label">
+            Employees
+          </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ===================================================
+         TABLE
+         =================================================== -->
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Employee ID
+                        </th>
+
+                        <th>
+                            Employee
+                        </th>
+
+                        <th>
+                            Email
+                        </th>
+
+                        <th>
+                            Department
+                        </th>
+
+                        <th>
+                            Position
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                        <th class="action-column">
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    <!-- =================================================
+               EMPLOYEE ROW
+               ================================================= -->
+
+                    <tr *ngFor="let employee of filteredEmployees" class="employee-row">
+
+
+                        <!-- Employee ID -->
+
+                        <td>
+
+                            <span class="employee-id">
+                {{ employee.id }}
+              </span>
+
+                        </td>
+
+
+                        <!-- Employee -->
+
+                        <td>
+
+                            <div class="employee-cell">
+
+                                <div class="employee-avatar">
+
+                                    {{ employee.name ? employee.name.charAt(0).toUpperCase() : 'E' }}
+
+                                </div>
+
+
+                                <div class="employee-info">
+
+                                    <strong>
+                    {{ employee.name }}
+                  </strong>
+
+                                    <span>
+                    {{ employee.email }}
+                  </span>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- Email -->
+
+                        <td>
+
+                            <span class="email-text">
+                {{ employee.email }}
+              </span>
+
+                        </td>
+
+
+                        <!-- Department -->
+
+                        <td>
+
+                            <span class="department-text">
+                {{ employee.department }}
+              </span>
+
+                        </td>
+
+
+                        <!-- Position -->
+
+                        <td>
+
+                            <span class="position-text">
+                {{ employee.position }}
+              </span>
+
+                        </td>
+
+
+                        <!-- Status -->
+
+                        <td>
+
+                            <span class="status" [ngClass]="{
+                  'active':
+                    employee.status?.toLowerCase() === 'active',
+
+                  'inactive':
+                    employee.status?.toLowerCase() !== 'active'
+                }">
+
+                <span class="status-dot"></span> {{ employee.status }}
+
+                            </span>
+
+                        </td>
+
+
+                        <!-- =================================================
+                 ACTIONS
+                 ================================================= -->
+
+                        <td>
+
+                            <div class="actions">
+
+
+                                <!-- VIEW -->
+
+                                <a [routerLink]="['/employee-details']" [queryParams]="{
+                    id: employee.id
+                  }" class="action-btn view-btn" title="View employee">
+
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+
+                                    <span>
+                    View
+                  </span>
+
+                                </a>
+
+
+                                <!-- EDIT -->
+
+                                <button type="button" class="action-btn edit-btn" title="Edit employee" (click)="editEmployee(employee)">
+
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 20h9"></path>
+                    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-5 1 1-5L16.5 3.5Z"></path>
+                  </svg>
+
+                  <span>
+                    Edit
+                  </span>
+
+                </button>
+
+
+                                <!-- DELETE -->
+
+                                <button type="button" class="action-btn delete-btn" title="Delete employee" (click)="deleteEmployee(employee)">
+
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 7h16"></path>
+                    <path d="M10 11v6"></path>
+                    <path d="M14 11v6"></path>
+                    <path d="M6 7l1 13h10l1-13"></path>
+                    <path d="M9 7V4h6v3"></path>
+                  </svg>
+
+                  <span>
+                    Delete
+                  </span>
+
+                </button>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- =================================================
+               NO RESULTS
+               ================================================= -->
+
+                    <tr *ngIf="filteredEmployees.length === 0">
+
+                        <td colspan="7" class="no-results">
+
+                            <div class="no-results-content">
+
+
+                                <!-- Empty Icon -->
+
+                                <div class="no-results-icon">
+
+                                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="M16.5 16.5L21 21"></path>
+                  </svg>
+
+                                </div>
+
+
+                                <h3>
+                                    No employees found
+                                </h3>
+
+
+                                <p *ngIf="searchText">
+                                    No employee matches "{{ searchText }}"
+                                </p>
+
+
+                                <p *ngIf="!searchText">
+                                    There are currently no employees in the system.
+                                </p>
+
+
+                                <a *ngIf="!searchText" routerLink="/add-employee" class="empty-add-btn">
+                  Add Your First Employee
+                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

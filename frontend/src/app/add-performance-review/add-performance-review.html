@@ -1,0 +1,442 @@
+<div class="page">
+
+    <!-- PAGE HEADER -->
+    <div class="header">
+
+        <div class="header-left">
+
+            <div class="breadcrumb">
+                <span>Performance</span>
+                <span>›</span>
+                <span>
+          {{ isEditMode ? 'Edit Review' : 'Add Review' }}
+        </span>
+            </div>
+
+            <h1>
+                {{ isEditMode ? 'Edit Performance Review' : 'Add Performance Review' }}
+            </h1>
+
+            <p>
+                {{ isEditMode ? 'Update employee performance review information' : 'Create a performance review for an employee' }}
+            </p>
+
+        </div>
+
+
+        <button type="button" class="back-btn" (click)="cancel()" [disabled]="isLoading">
+      <span>←</span>
+      Back to Performance
+    </button>
+
+    </div>
+
+
+    <!-- ERROR MESSAGE -->
+    <div *ngIf="errorMessage" class="error-message">
+
+        <div class="error-icon">
+            !
+        </div>
+
+        <div>
+
+            <strong>
+        Unable to save performance review
+      </strong>
+
+            <p>
+                {{ errorMessage }}
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- FORM CARD -->
+    <div class="form-card">
+
+        <div class="card-heading">
+
+            <div class="heading-icon">
+                ★
+            </div>
+
+            <div>
+
+                <h2>
+                    Performance Review Information
+                </h2>
+
+                <p>
+                    Enter employee performance and review details.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <form (ngSubmit)="saveReview()" #performanceForm="ngForm">
+
+
+            <!-- EMPLOYEE SECTION -->
+            <div class="section-title">
+
+                <span class="section-number">
+          1
+        </span>
+
+                <div>
+
+                    <h3>
+                        Employee Information
+                    </h3>
+
+                    <p>
+                        Select the employee being reviewed.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-grid">
+
+                <!-- EMPLOYEE ID -->
+                <div class="form-group">
+
+                    <label for="employeeId">
+            Employee ID
+            <span class="required">*</span>
+          </label>
+
+                    <select id="employeeId" name="employeeId" [(ngModel)]="performance.employeeId" (ngModelChange)="onEmployeeChange()" [disabled]="isLoading" required>
+
+            <option value="">
+              Select Employee ID
+            </option>
+
+            <option value="EMP001">
+              EMP001 — Aditya Sharma
+            </option>
+
+            <option value="EMP002">
+              EMP002 — Rahul Kumar
+            </option>
+
+            <option value="EMP003">
+              EMP003 — Priya Singh
+            </option>
+
+            <option value="EMP004">
+              EMP004 — Ananya Mehta
+            </option>
+
+            <option value="EMP005">
+              EMP005 — Vikas Gupta
+            </option>
+
+          </select>
+
+                </div>
+
+
+                <!-- EMPLOYEE NAME -->
+                <div class="form-group">
+
+                    <label for="employeeName">
+            Employee Name
+          </label>
+
+                    <input id="employeeName" type="text" name="employeeName" [(ngModel)]="performance.employeeName" placeholder="Employee name will appear here" readonly />
+
+                </div>
+
+
+                <!-- DEPARTMENT -->
+                <div class="form-group">
+
+                    <label for="department">
+            Department
+            <span class="required">*</span>
+          </label>
+
+                    <select id="department" name="department" [(ngModel)]="performance.department" [disabled]="isLoading" required>
+
+            <option value="">
+              Select Department
+            </option>
+
+            <option value="IT">
+              IT
+            </option>
+
+            <option value="HR">
+              HR
+            </option>
+
+            <option value="Finance">
+              Finance
+            </option>
+
+            <option value="Marketing">
+              Marketing
+            </option>
+
+            <option value="Sales">
+              Sales
+            </option>
+
+          </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- REVIEW DETAILS -->
+            <div class="section-title section-spacing">
+
+                <span class="section-number">
+          2
+        </span>
+
+                <div>
+
+                    <h3>
+                        Review Details
+                    </h3>
+
+                    <p>
+                        Define the review period, rating, reviewer, and status.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-grid">
+
+                <!-- REVIEW PERIOD -->
+                <div class="form-group">
+
+                    <label for="reviewPeriod">
+            Review Period
+            <span class="required">*</span>
+          </label>
+
+                    <select id="reviewPeriod" name="reviewPeriod" [(ngModel)]="performance.reviewPeriod" [disabled]="isLoading" required>
+
+            <option value="">
+              Select Review Period
+            </option>
+
+            <option value="Q1 2026">
+              Q1 2026
+            </option>
+
+            <option value="Q2 2026">
+              Q2 2026
+            </option>
+
+            <option value="Q3 2026">
+              Q3 2026
+            </option>
+
+            <option value="Q4 2026">
+              Q4 2026
+            </option>
+
+            <option value="Annual 2026">
+              Annual 2026
+            </option>
+
+          </select>
+
+                </div>
+
+
+                <!-- RATING -->
+                <div class="form-group">
+
+                    <label for="rating">
+            Overall Rating
+            <span class="required">*</span>
+          </label>
+
+                    <select id="rating" name="rating" [(ngModel)]="performance.rating" [disabled]="isLoading" required>
+
+            <option [ngValue]="0">
+              Select Rating
+            </option>
+
+            <option [ngValue]="5">
+              5 — Excellent
+            </option>
+
+            <option [ngValue]="4">
+              4 — Very Good
+            </option>
+
+            <option [ngValue]="3">
+              3 — Good
+            </option>
+
+            <option [ngValue]="2">
+              2 — Needs Improvement
+            </option>
+
+            <option [ngValue]="1">
+              1 — Unsatisfactory
+            </option>
+
+          </select>
+
+                </div>
+
+
+                <!-- REVIEWER -->
+                <div class="form-group">
+
+                    <label for="reviewer">
+            Reviewer
+            <span class="required">*</span>
+          </label>
+
+                    <input id="reviewer" type="text" name="reviewer" [(ngModel)]="performance.reviewer" placeholder="Enter reviewer name" [disabled]="isLoading" required />
+
+                </div>
+
+
+                <!-- STATUS -->
+                <div class="form-group">
+
+                    <label for="status">
+            Review Status
+          </label>
+
+                    <select id="status" name="status" [(ngModel)]="performance.status" [disabled]="isLoading">
+
+            <option value="Pending">
+              Pending
+            </option>
+
+            <option value="Completed">
+              Completed
+            </option>
+
+          </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- COMMENTS -->
+            <div class="section-title section-spacing">
+
+                <span class="section-number">
+          3
+        </span>
+
+                <div>
+
+                    <h3>
+                        Review Comments
+                    </h3>
+
+                    <p>
+                        Add observations, feedback, and performance notes.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group full-width">
+
+                <label for="comments">
+          Comments
+        </label>
+
+                <textarea id="comments" rows="6" name="comments" [(ngModel)]="performance.comments" placeholder="Enter performance review comments..." [disabled]="isLoading"></textarea>
+
+            </div>
+
+
+            <!-- RATING SUMMARY -->
+            <div class="rating-summary">
+
+                <div class="rating-summary-left">
+
+                    <div class="rating-summary-icon">
+                        ★
+                    </div>
+
+                    <div>
+
+                        <span class="rating-summary-label">
+              Overall Rating
+            </span>
+
+                        <span class="rating-summary-description">
+              Performance score out of 5
+            </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="rating-value">
+
+                    <strong>
+            {{ performance.rating || 0 }}
+          </strong>
+
+                    <span>
+            / 5
+          </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- FORM ACTIONS -->
+            <div class="form-actions">
+
+                <button type="button" class="cancel-btn" (click)="cancel()" [disabled]="isLoading">
+          Cancel
+        </button>
+
+
+                <button type="submit" class="save-btn" [disabled]="isLoading">
+
+          <span
+            *ngIf="isLoading"
+            class="button-spinner"
+          ></span>
+
+          <span *ngIf="!isLoading">
+            {{ isEditMode ? 'Update Performance Review' : 'Save Performance Review' }}
+          </span>
+
+          <span *ngIf="isLoading">
+            {{ isEditMode ? 'Updating...' : 'Saving...' }}
+          </span>
+
+        </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

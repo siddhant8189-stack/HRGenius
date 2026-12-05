@@ -1,0 +1,362 @@
+<div class="page">
+
+    <!-- PAGE HEADER -->
+    <div class="header">
+
+        <div class="header-left">
+
+            <div class="breadcrumb">
+                <span>Payroll</span>
+                <span>›</span>
+                <span>
+          {{ isEditMode ? 'Edit Payroll' : 'Process Payroll' }}
+        </span>
+            </div>
+
+            <h1>
+                {{ isEditMode ? 'Edit Payroll' : 'Process Payroll' }}
+            </h1>
+
+            <p>
+                {{ isEditMode ? 'Update employee payroll information' : 'Process monthly employee payroll' }}
+            </p>
+
+        </div>
+
+
+        <button type="button" class="back-btn" (click)="cancel()" [disabled]="isLoading">
+      <span>←</span>
+      Back to Payroll
+    </button>
+
+    </div>
+
+
+    <!-- ERROR MESSAGE -->
+    <div *ngIf="errorMessage" class="error-message">
+
+        <div class="error-icon">
+            !
+        </div>
+
+        <div>
+            <strong>
+        Unable to save payroll
+      </strong>
+
+            <p>
+                {{ errorMessage }}
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- FORM CARD -->
+    <div class="form-card">
+
+        <div class="card-heading">
+
+            <div class="heading-icon">
+                ₹
+            </div>
+
+            <div>
+
+                <h2>
+                    Payroll Information
+                </h2>
+
+                <p>
+                    Enter salary and payment details for the employee.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <form (ngSubmit)="processPayroll()" #payrollForm="ngForm">
+
+            <!-- EMPLOYEE INFORMATION -->
+            <div class="section-title">
+
+                <span class="section-number">
+          1
+        </span>
+
+                <div>
+                    <h3>
+                        Employee Information
+                    </h3>
+
+                    <p>
+                        Select the employee for this payroll record.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="form-grid">
+
+                <!-- EMPLOYEE ID -->
+                <div class="form-group">
+
+                    <label for="employeeId">
+            Employee ID
+            <span class="required">*</span>
+          </label>
+
+                    <select id="employeeId" name="employeeId" [(ngModel)]="payroll.employeeId" (ngModelChange)="onEmployeeChange($event)" [disabled]="isLoading" required>
+
+            <option value="">
+              Select Employee ID
+            </option>
+
+            <option
+              *ngFor="let employee of employees"
+              [value]="employee.id"
+            >
+              {{ employee.id }} — {{ employee.name }}
+            </option>
+
+          </select>
+
+                </div>
+
+
+                <!-- EMPLOYEE NAME -->
+                <div class="form-group">
+
+                    <label for="employeeName">
+            Employee Name
+          </label>
+
+                    <input id="employeeName" type="text" name="employeeName" [(ngModel)]="payroll.employeeName" readonly placeholder="Employee name will appear here" />
+
+                </div>
+
+            </div>
+
+
+            <!-- PAYROLL PERIOD -->
+            <div class="section-title section-spacing">
+
+                <span class="section-number">
+          2
+        </span>
+
+                <div>
+                    <h3>
+                        Payroll Period
+                    </h3>
+
+                    <p>
+                        Select the salary month and payment date.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="form-grid">
+
+                <!-- PAYROLL MONTH -->
+                <div class="form-group">
+
+                    <label for="payPeriod">
+            Payroll Month
+            <span class="required">*</span>
+          </label>
+
+                    <input id="payPeriod" type="month" name="payPeriod" [(ngModel)]="payroll.payPeriod" [disabled]="isLoading" required />
+
+                </div>
+
+
+                <!-- PAYMENT DATE -->
+                <div class="form-group">
+
+                    <label for="paymentDate">
+            Payment Date
+            <span class="required">*</span>
+          </label>
+
+                    <input id="paymentDate" type="date" name="paymentDate" [(ngModel)]="payroll.paymentDate" [disabled]="isLoading" required />
+
+                </div>
+
+            </div>
+
+
+            <!-- SALARY DETAILS -->
+            <div class="section-title section-spacing">
+
+                <span class="section-number">
+          3
+        </span>
+
+                <div>
+                    <h3>
+                        Salary Details
+                    </h3>
+
+                    <p>
+                        Enter earnings and deductions for this payroll.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="form-grid salary-grid">
+
+                <!-- BASIC SALARY -->
+                <div class="form-group">
+
+                    <label for="basicSalary">
+            Basic Salary
+            <span class="required">*</span>
+          </label>
+
+                    <div class="input-with-symbol">
+
+                        <span>
+              ₹
+            </span>
+
+                        <input id="basicSalary" type="number" name="basicSalary" [(ngModel)]="payroll.basicSalary" (ngModelChange)="calculateNetSalary()" min="0" step="0.01" [disabled]="isLoading" placeholder="0.00" required />
+
+                    </div>
+
+                </div>
+
+
+                <!-- ALLOWANCES -->
+                <div class="form-group">
+
+                    <label for="allowances">
+            Allowances
+          </label>
+
+                    <div class="input-with-symbol">
+
+                        <span>
+              ₹
+            </span>
+
+                        <input id="allowances" type="number" name="allowances" [(ngModel)]="payroll.allowances" (ngModelChange)="calculateNetSalary()" min="0" step="0.01" [disabled]="isLoading" placeholder="0.00" />
+
+                    </div>
+
+                </div>
+
+
+                <!-- DEDUCTIONS -->
+                <div class="form-group">
+
+                    <label for="deductions">
+            Deductions
+          </label>
+
+                    <div class="input-with-symbol">
+
+                        <span>
+              ₹
+            </span>
+
+                        <input id="deductions" type="number" name="deductions" [(ngModel)]="payroll.deductions" (ngModelChange)="calculateNetSalary()" min="0" step="0.01" [disabled]="isLoading" placeholder="0.00" />
+
+                    </div>
+
+                </div>
+
+
+                <!-- STATUS -->
+                <div class="form-group">
+
+                    <label for="status">
+            Payroll Status
+          </label>
+
+                    <select id="status" name="status" [(ngModel)]="payroll.status" [disabled]="isLoading">
+
+            <option value="Pending">
+              Pending
+            </option>
+
+            <option value="Processed">
+              Processed
+            </option>
+
+          </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- NET SALARY -->
+            <div class="net-salary-box">
+
+                <div class="net-salary-info">
+
+                    <div class="net-salary-icon">
+                        ₹
+                    </div>
+
+                    <div>
+
+                        <span class="net-salary-label">
+              Net Salary
+            </span>
+
+                        <span class="net-salary-description">
+              Basic Salary + Allowances − Deductions
+            </span>
+
+                    </div>
+
+                </div>
+
+
+                <strong>
+          ₹{{ payroll.netSalary | number:'1.0-2' }}
+        </strong>
+
+            </div>
+
+
+            <!-- FORM ACTIONS -->
+            <div class="form-actions">
+
+                <button type="button" class="cancel-btn" (click)="cancel()" [disabled]="isLoading">
+          Cancel
+        </button>
+
+
+                <button type="submit" class="process-btn" [disabled]="isLoading">
+
+          <span
+            *ngIf="isLoading"
+            class="button-spinner"
+          ></span>
+
+          <span *ngIf="!isLoading">
+            {{ isEditMode ? 'Update Payroll' : 'Process Payroll' }}
+          </span>
+
+          <span *ngIf="isLoading">
+            {{ isEditMode ? 'Updating...' : 'Processing...' }}
+          </span>
+
+        </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

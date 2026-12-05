@@ -1,0 +1,598 @@
+/* =========================================================
+   ADD JOB OPENING PAGE
+   ========================================================= */
+
+.add-job-opening-page {
+    min-height: 100vh;
+    padding: 32px;
+    background: #f5f7fb;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   PAGE HEADER
+   ========================================================= */
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.page-title-section {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.page-title-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #2563eb;
+    background: #eaf2ff;
+    border: 1px solid #dbe8ff;
+    border-radius: 14px;
+}
+
+.page-title-content {
+    min-width: 0;
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 7px;
+    color: #8a94a6;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.breadcrumb span:last-child {
+    color: #5f6b7a;
+}
+
+.page-title-content h1 {
+    margin: 0;
+    color: #172033;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.page-title-content p {
+    margin: 6px 0 0;
+    color: #7b8494;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   BACK BUTTON
+   ========================================================= */
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 16px;
+    color: #4b5565;
+    background: #ffffff;
+    border: 1px solid #dfe4ec;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.back-btn:hover {
+    color: #2563eb;
+    background: #f8fbff;
+    border-color: #cbdaf7;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.08);
+}
+
+
+/* =========================================================
+   FORM CARD
+   ========================================================= */
+
+.form-card {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e6eaf0;
+    border-radius: 16px;
+    box-shadow: 0 5px 22px rgba(23, 32, 51, 0.06);
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   FORM CARD HEADER
+   ========================================================= */
+
+.form-card-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 24px 28px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.form-card-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #2563eb;
+    background: #eff5ff;
+    border-radius: 10px;
+}
+
+.section-label {
+    margin-bottom: 3px;
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.form-card-header h2 {
+    margin: 0;
+    color: #172033;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.form-card-header p {
+    margin: 4px 0 0;
+    color: #8992a1;
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.job-form {
+    width: 100%;
+}
+
+
+/* =========================================================
+   FORM SECTION
+   ========================================================= */
+
+.form-section {
+    padding: 28px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.section-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.section-number {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #2563eb;
+    background: #eff5ff;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.section-heading h3 {
+    margin: 0;
+    color: #202938;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.section-heading p {
+    margin: 4px 0 0;
+    color: #8a93a2;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   FORM GRID
+   ========================================================= */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 21px 22px;
+}
+
+
+/* =========================================================
+   FORM GROUP
+   ========================================================= */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #374151;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-group label span {
+    margin-left: 2px;
+    color: #ef4444;
+}
+
+
+/* =========================================================
+   INPUTS / SELECTS / TEXTAREAS
+   ========================================================= */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    color: #263143;
+    background: #ffffff;
+    border: 1px solid #dce2ea;
+    border-radius: 9px;
+    outline: none;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.form-group input,
+.form-group select {
+    height: 44px;
+    padding: 0 13px;
+}
+
+.form-group textarea {
+    min-height: 110px;
+    padding: 12px 13px;
+    line-height: 1.55;
+    resize: vertical;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #a5adba;
+}
+
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover {
+    border-color: #c9d2df;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    background: #fcfdff;
+}
+
+
+/* =========================================================
+   SELECT
+   ========================================================= */
+
+.select-wrapper {
+    position: relative;
+}
+
+.select-wrapper::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid #7b8494;
+    border-bottom: 1.5px solid #7b8494;
+    transform: translateY(-65%) rotate(45deg);
+    pointer-events: none;
+}
+
+.form-group select {
+    appearance: none;
+    padding-right: 38px;
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   LOCATION INPUT
+   ========================================================= */
+
+.input-with-icon {
+    position: relative;
+}
+
+.input-with-icon svg {
+    position: absolute;
+    top: 50%;
+    left: 13px;
+    color: #8b95a5;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.input-with-icon input {
+    padding-left: 38px;
+}
+
+
+/* =========================================================
+   FULL WIDTH FIELDS
+   ========================================================= */
+
+.full-width {
+    width: 100%;
+    margin-top: 22px;
+}
+
+.field-hint {
+    margin-top: 7px;
+    color: #929baa;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   FORM ACTIONS
+   ========================================================= */
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 21px 28px;
+    background: #fbfcfe;
+}
+
+.required-note {
+    color: #8992a1;
+    font-size: 12px;
+}
+
+.required-note span {
+    margin-right: 2px;
+    color: #ef4444;
+}
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+
+/* =========================================================
+   ACTION BUTTONS
+   ========================================================= */
+
+.cancel-btn,
+.save-btn {
+    min-height: 42px;
+    padding: 0 18px;
+    border-radius: 9px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.cancel-btn {
+    color: #4b5565;
+    background: #ffffff;
+    border: 1px solid #dce2ea;
+}
+
+.cancel-btn:hover {
+    color: #263143;
+    background: #f7f9fc;
+    border-color: #cbd2dc;
+}
+
+.save-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #ffffff;
+    background: #2563eb;
+    border: 1px solid #2563eb;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.16);
+}
+
+.save-btn:hover {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    box-shadow: 0 5px 13px rgba(37, 99, 235, 0.22);
+    transform: translateY(-1px);
+}
+
+.save-btn:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   RESPONSIVE — TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+    .add-job-opening-page {
+        padding: 24px;
+    }
+    .page-header {
+        align-items: flex-start;
+    }
+    .form-card-header,
+    .form-section {
+        padding: 24px;
+    }
+    .form-actions {
+        padding: 19px 24px;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+    .add-job-opening-page {
+        padding: 18px;
+    }
+    .page-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 17px;
+    }
+    .page-title-section {
+        align-items: flex-start;
+    }
+    .page-title-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+    }
+    .page-title-content h1 {
+        font-size: 23px;
+    }
+    .page-title-content p {
+        font-size: 13px;
+    }
+    .back-btn {
+        align-self: flex-start;
+    }
+    .form-card {
+        border-radius: 13px;
+    }
+    .form-card-header {
+        padding: 20px;
+    }
+    .form-section {
+        padding: 22px 20px;
+    }
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 19px;
+    }
+    .full-width {
+        margin-top: 19px;
+    }
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 18px 20px;
+    }
+    .required-note {
+        order: 2;
+    }
+    .action-buttons {
+        order: 1;
+        width: 100%;
+    }
+    .cancel-btn,
+    .save-btn {
+        flex: 1;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE — SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 430px) {
+    .add-job-opening-page {
+        padding: 14px;
+    }
+    .page-title-section {
+        gap: 11px;
+    }
+    .page-title-icon {
+        width: 42px;
+        height: 42px;
+    }
+    .page-title-content h1 {
+        font-size: 20px;
+    }
+    .breadcrumb {
+        font-size: 11px;
+    }
+    .form-card-header {
+        padding: 18px;
+    }
+    .form-section {
+        padding: 20px 18px;
+    }
+    .section-heading {
+        gap: 9px;
+    }
+    .section-number {
+        width: 31px;
+        height: 31px;
+    }
+    .form-actions {
+        padding: 17px 18px;
+    }
+    .action-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+    .cancel-btn,
+    .save-btn {
+        width: 100%;
+    }
+}
